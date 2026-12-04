@@ -444,6 +444,24 @@ class AuthAndRolePortalTests(TestCase):
         self.assertEqual(imp.data["fees_synced"], 1)
         self.assertEqual(imp.data["salaries_synced"], 2)
 
+        # Re-importing modified workbook (existing users + new fee row, 0 new users) updates cleanly with 201
+        ws6.append(["CS-201", "Lab Fee", "2026-27", "5000.00", "5000.00", "2026-12-25"])
+        buf2 = io.BytesIO()
+        wb.save(buf2)
+        xlsx_file2 = SimpleUploadedFile(
+            "college_import_update.xlsx",
+            buf2.getvalue(),
+            content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+        imp2 = self.client.post(
+            "/api/v1/portal/super-admin/import-csv/",
+            {"file": xlsx_file2, "send_credentials_email": "false"},
+            format="multipart",
+        )
+        self.assertEqual(imp2.status_code, 201)
+        self.assertGreaterEqual(imp2.data["updated_count"], 5)
+        self.assertEqual(imp2.data["fees_synced"], 2)
+
         # Verify export returns all 7 sheets, includes guardian, fee & salary data, and does NOT expose plaintext passwords
         exp = self.client.get("/api/v1/portal/super-admin/export-excel/")
         self.assertEqual(exp.status_code, 200)

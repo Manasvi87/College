@@ -662,15 +662,35 @@
           const bulkErrors = document.getElementById("bulkImportErrors");
           bulkForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const fd = new FormData(bulkForm);
-            fd.set("send_credentials_email", document.getElementById("csvSendEmailCheckbox").checked ? "true" : "false");
+            const fileInput = document.getElementById("csvFileInput");
+            const selectedFile = fileInput.files && fileInput.files[0];
+            if (!selectedFile) {
+              bulkStatus.textContent = "Please choose an .xlsx or .csv file first.";
+              bulkStatus.className = "text-xs font-bold text-red-700";
+              return;
+            }
 
-            bulkStatus.textContent = "Importing CSV rows...";
+            bulkStatus.textContent = "Reading & importing file...";
             bulkStatus.className = "text-xs font-semibold text-plum";
             bulkErrors.classList.add("hidden");
             bulkErrors.innerHTML = "";
 
+            const fd = new FormData(bulkForm);
+            fd.set("send_credentials_email", document.getElementById("csvSendEmailCheckbox").checked ? "true" : "false");
+
             try {
+              // Buffer file bytes cleanly so mid-upload file locks / edits give a clear message
+              let safeFile = selectedFile;
+              try {
+                const fileBytes = await selectedFile.arrayBuffer();
+                safeFile = new File([fileBytes], selectedFile.name, { type: selectedFile.type });
+                fd.set("file", safeFile);
+              } catch (_) {
+                throw new Error(
+                  "Cannot read the selected file because it was edited or locked in Excel after being chosen. Save & close Excel, click Choose File again, and then click Import File."
+                );
+              }
+
               const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/import-csv/", {
                 method: "POST",
                 body: fd,
@@ -689,7 +709,11 @@
               await loadSuperAdminData();
               await loadAcademicsData();
             } catch (err) {
-              bulkStatus.textContent = err.message || "Import failed.";
+              const rawMsg = err && err.message ? err.message : "Import failed.";
+              bulkStatus.textContent =
+                rawMsg === "Failed to fetch"
+                  ? "Upload connection failed. If you modified or left the Excel file open after choosing it, close Excel, re-select the file, and click Import File again (if on Render free plan, wait ~30s for server wake-up and retry)."
+                  : rawMsg;
               bulkStatus.className = "text-xs font-bold text-red-700";
               if (err.data && err.data.errors && err.data.errors.length) {
                 const esc = window.BrilliancePortal.escapeHtml;

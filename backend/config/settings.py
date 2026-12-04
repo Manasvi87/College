@@ -19,7 +19,9 @@ import dj_database_url
 
 
 def _csv_env(name):
-    raw = os.getenv(name, '')
+    raw = os.getenv(name, '').strip()
+    if raw in ('[*]', '["*"]', "['*']"):
+        return ['*']
     return [item.strip() for item in raw.split(',') if item.strip()]
 
 
@@ -41,13 +43,15 @@ SECRET_KEY = (
     or 'django-insecure-c%ky_-ntx-6^z@to0f5$ep&f!ep9ild=v4*xf4rmmdcbkn$u-_'
 )
 
-DEBUG = os.getenv('DJANGO_DEBUG', os.getenv('DEBUG', 'True')).strip().lower() in ('1', 'true', 'yes')
+DEBUG = True if _IS_RUNNING_TESTS else os.getenv('DJANGO_DEBUG', os.getenv('DEBUG', 'True')).strip().lower() in ('1', 'true', 'yes')
 
 ALLOWED_HOSTS = _csv_env('ALLOWED_HOSTS')
 for _platform_host in (os.getenv('RENDER_EXTERNAL_HOSTNAME'), os.getenv('RAILWAY_PUBLIC_DOMAIN')):
     if _platform_host and _platform_host.strip() not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_platform_host.strip())
-if not ALLOWED_HOSTS and DEBUG:
+if _IS_RUNNING_TESTS:
+    ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1', 'testserver']
+elif not ALLOWED_HOSTS and DEBUG:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
@@ -194,6 +198,7 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
 EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True').strip().lower() in ('1', 'true', 'yes')
+EMAIL_TIMEOUT = int(os.getenv('EMAIL_TIMEOUT', '10'))
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'noreply@brilliance.edu')
 
 if os.getenv('EMAIL_BACKEND'):
@@ -244,11 +249,11 @@ for _platform_host in (os.getenv('RENDER_EXTERNAL_HOSTNAME'), os.getenv('RAILWAY
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
-SECURE_SSL_REDIRECT = os.getenv('SECURE_SSL_REDIRECT', 'False' if DEBUG else 'True').strip().lower() in ('1', 'true', 'yes')
-SESSION_COOKIE_SECURE = os.getenv('SESSION_COOKIE_SECURE', 'False' if DEBUG else 'True').strip().lower() in ('1', 'true', 'yes')
-CSRF_COOKIE_SECURE = os.getenv('CSRF_COOKIE_SECURE', 'False' if DEBUG else 'True').strip().lower() in ('1', 'true', 'yes')
-SECURE_HSTS_SECONDS = int(os.getenv('SECURE_HSTS_SECONDS', '0' if DEBUG else '31536000'))
-SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
+SECURE_SSL_REDIRECT = False if _IS_RUNNING_TESTS else os.getenv('SECURE_SSL_REDIRECT', 'False' if DEBUG else 'True').strip().lower() in ('1', 'true', 'yes')
+SESSION_COOKIE_SECURE = False if _IS_RUNNING_TESTS else os.getenv('SESSION_COOKIE_SECURE', 'False' if DEBUG else 'True').strip().lower() in ('1', 'true', 'yes')
+CSRF_COOKIE_SECURE = False if _IS_RUNNING_TESTS else os.getenv('CSRF_COOKIE_SECURE', 'False' if DEBUG else 'True').strip().lower() in ('1', 'true', 'yes')
+SECURE_HSTS_SECONDS = 0 if _IS_RUNNING_TESTS else int(os.getenv('SECURE_HSTS_SECONDS', '0' if DEBUG else '31536000'))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = (not DEBUG) and (not _IS_RUNNING_TESTS)
 SECURE_HSTS_PRELOAD = os.getenv('SECURE_HSTS_PRELOAD', 'False').strip().lower() in ('1', 'true', 'yes')
 
 REST_FRAMEWORK = {

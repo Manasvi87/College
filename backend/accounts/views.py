@@ -1279,6 +1279,7 @@ class BulkImportUsersView(APIView):
                         raw_bytes,
                         default_password=default_password,
                         send_credentials_email=send_email_flag,
+                        upsert=True,
                         login_url=request.build_absolute_uri("/login/"),
                     )
                 except Exception as exc:
@@ -1289,16 +1290,28 @@ class BulkImportUsersView(APIView):
 
                 msg = (
                     f"Imported {result['created_count']} user(s), "
+                    f"updated {result['updated_count']} user(s), "
                     f"{result['offerings_created']} offering(s), "
-                    f"{result['enrollments_created']} enrollment(s) "
+                    f"{result['enrollments_created']} enrollment(s), "
+                    f"{result['fees_synced']} fee(s), "
+                    f"{result['salaries_synced']} salary record(s) "
                     f"({result['emails_sent']} email(s) sent); "
                     f"{result['skipped_count']} row(s) skipped."
                 )
+                any_applied = any(
+                    result[k] > 0
+                    for k in (
+                        "created_count",
+                        "updated_count",
+                        "offerings_created",
+                        "enrollments_created",
+                        "fees_synced",
+                        "salaries_synced",
+                    )
+                )
                 return Response(
                     {"message": msg, **result},
-                    status=status.HTTP_201_CREATED
-                    if (result["created_count"] or result["offerings_created"] or result["enrollments_created"])
-                    else status.HTTP_400_BAD_REQUEST,
+                    status=status.HTTP_201_CREATED if any_applied else status.HTTP_400_BAD_REQUEST,
                 )
 
             if lower_name.endswith(".xls"):
