@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brilliance Academy | Official College Portal</title>
+  <meta name="description" content="Brilliance Academy - Learn · Grow · Excel. Official collegiate academic portal in bright, luminous solid colors.">
+ 
+  <!-- Tailwind CSS via CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cloud: '#FFFFFF',       /* Bright Luminous Cloud White */
+            lavender: '#F1EDFA',    /* Bright Airy Soft Lavender */
+            dusty: {
+              DEFAULT: '#5582B4',   /* Radiant Bright Dusty Blue */
+              dark: '#436C99',
+              light: '#729CCB',
+            },
+            lilac: {
+              DEFAULT: '#9878C2',   /* Bright Radiant Lilac */
+              dark: '#8461B0',
+              light: '#BC9FE2',
+            },
+            plum: {
+              DEFAULT: '#2D253D',   /* Deep Midnight Plum for Sharp Readability */
+              muted: '#5E5375',
+            },
+            paleblue: {
+              DEFAULT: '#F4F8FD',   /* Bright Crisp Pale Blue */
+              border: '#DDE6F2',
+              hover: '#E9F1FA',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cloud: '#FFFFFF',
+        lavender: '#F1EDFA',
+        dusty: {
+          DEFAULT: '#5582B4',
+          dark: '#436C99',
+          light: '#729CCB',
+        },
+        lilac: {
+          DEFAULT: '#9878C2',
+          dark: '#8461B0',
+          light: '#BC9FE2',
+        },
+        plum: {
+          DEFAULT: '#2D253D',
+          muted: '#5E5375',
+        },
+        paleblue: {
+          DEFAULT: '#F4F8FD',
+          border: '#DDE6F2',
+          hover: '#E9F1FA',
+        },
+      },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        crest: ['"Cinzel"', 'serif'],
+      },
+    },
+  },
+};
+</script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body class="bg-cloud text-plum flex flex-col min-h-screen selection:bg-lilac selection:text-cloud">
+
+  <!-- =========================================================
+       1. PRE-HEADER / UNIVERSITY UTILITY TICKER (BRIGHT AIRY LAVENDER)
+       ========================================================= -->
+  <div class="bg-lavender text-plum text-xs border-b border-paleblue-border px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Announcement Ticker -->
+      <div class="flex items-center gap-2 overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dusty text-white font-bold text-[11px] uppercase tracking-wider">
+          <i data-lucide="bell" class="w-3 h-3 text-white"></i> Notice
+        </span>
+        <span class="truncate text-plum font-semibold text-xs">
+          Fall 2026 Admissions Open • Merit Scholarship Window closes in 14 days • NAAC A++ Accredited
+        </span>
+      </div>
+
+      <!-- Quick Utility Links -->
+      <div class="flex items-center gap-4 text-[12px] font-bold text-plum">
+        <a href="#notices" class="hover:text-dusty transition-colors flex items-center gap-1">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-dusty"></i> Circulars
+        </a>
+        <span class="text-paleblue-border">|</span>
+        <a href="#campus" class="hover:text-dusty transition-colors flex items-center gap-1">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-dusty"></i> Library
+        </a>
+        <span class="text-paleblue-border">|</span>
+        <button class="open-search-trigger hover:bg-paleblue transition-colors flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded-lg border border-paleblue-border text-plum shadow-sm">
+          <i data-lucide="search" class="w-3 h-3 text-dusty"></i>
+          <span>Search</span>
+          <kbd class="text-[10px] bg-paleblue px-1.5 py-0.2 rounded text-plum font-mono border border-paleblue-border">⌘K</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. PRIMARY NAVIGATION HEADER (BRIGHT CRISP WHITE WITH DUSTY BLUE)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white border-b border-paleblue-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo & Collegiate Wordmark (Exact from Reference) -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <!-- Monogram Crest (Solid Dusty Blue & Muted Lilac) -->
+        <div class="w-12 h-12 rounded-xl bg-dusty border-2 border-lilac flex items-center justify-center shadow-sm">
+          <span class="font-crest font-bold text-2xl text-white">B</span>
+        </div>
+
+        <!-- Name & Tagline -->
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-plum">
+              Brilliance Academy
+            </span>
+          </div>
+          <span class="text-[10px] tracking-[0.25em] font-bold text-dusty uppercase">
+            LEARN · GROW · EXCEL
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links (from Reference) -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#home" class="text-sm font-bold text-dusty border-b-2 border-dusty pb-1">
+          Home
+        </a>
+        <a href="#academics" class="text-sm font-bold text-plum hover:text-dusty transition-colors">
+          Academics
+        </a>
+        <a href="#admissions" class="text-sm font-bold text-plum hover:text-dusty transition-colors">
+          Admissions
+        </a>
+        <a href="#campus" class="text-sm font-bold text-plum hover:text-dusty transition-colors">
+          About
+        </a>
+        <a href="#contact" class="text-sm font-bold text-plum hover:text-dusty transition-colors">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center">
+        <!-- Login Button (Solid Dusty Blue Styling) -->
+        <button class="open-portal-trigger btn-primary-dusty px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-sm">
+          <i data-lucide="user-check" class="w-4 h-4 text-white"></i>
+          <span>Login</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="md:hidden flex items-center">
+        <button id="mobileMenuToggle" class="p-2 rounded-lg text-plum hover:bg-paleblue transition-colors" aria-label="Toggle Navigation">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileNavMenu" class="hidden md:hidden bg-white border-b border-paleblue-border px-6 py-4 space-y-3">
+      <a href="#home" class="block text-sm font-bold text-dusty py-1">Home</a>
+      <a href="#academics" class="block text-sm font-bold text-plum hover:text-dusty py-1">Academics</a>
+      <a href="#admissions" class="block text-sm font-bold text-plum hover:text-dusty py-1">Admissions</a>
+      <a href="#campus" class="block text-sm font-bold text-plum hover:text-dusty py-1">About & Campus</a>
+      <a href="#contact" class="block text-sm font-bold text-plum hover:text-dusty py-1">Contact</a>
+      <div class="pt-2 border-t border-paleblue-border">
+        <button class="open-portal-trigger w-full btn-primary-dusty py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="user-check" class="w-4 h-4"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. HERO SECTION (BRIGHT AIRY LAVENDER & CRISP WHITE CARDS)
+       ========================================================= -->
+  <section id="home" class="relative bg-lavender text-plum pt-16 pb-24 border-b border-paleblue-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Hero Left Column: Materials & Typography from Reference -->
+        <div class="lg:col-span-7 space-y-8">
+          
+          <!-- Pill Badge (Exact from Reference) -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-lilac text-plum text-sm font-bold shadow-sm">
+            <span class="text-dusty">✦</span>
+            <span>Welcome to a world of endless possibilities</span>
+          </div>
+
+          <!-- Dynamic Personalized Greeting -->
+          <p id="dynamicGreeting" class="text-sm tracking-widest uppercase font-bold text-dusty font-mono">
+            Welcome, Scholar
+          </p>
+
+          <!-- Main Hero Headline (Exact text from Reference with 'here.' distinct style) -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-plum leading-[1.15]">
+            Your future <br>
+            begins <span class="text-dusty underline decoration-lilac decoration-wavy decoration-3">here.</span>
+          </h1>
+
+          <!-- Subtitle / Paragraph (Exact text from Reference) -->
+          <p class="text-lg sm:text-xl text-plum font-normal max-w-2xl leading-relaxed">
+            Discover knowledge, unlock your potential, and shape the future. Welcome to Brilliance Academy — where ambition meets opportunity.
+          </p>
+
+          <!-- CTA Buttons (Exact from Reference - Solid Colours Only) -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- Explore Academics Button (Solid Radiant Dusty Blue) -->
+            <a href="#academics" class="btn-primary-dusty px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide flex items-center gap-2.5">
+              <span>Explore Academics</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+
+            <!-- Discover Our College Button (Solid Crisp White with Plum Border) -->
+            <a href="#campus" class="btn-outline-plum px-6 py-3.5 rounded-xl font-bold text-sm tracking-wide flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-dusty"></i>
+              <span>Discover Our College</span>
+            </a>
+          </div>
+
+          <!-- Key Stats Row (Exact from Reference Image 2) -->
+          <div class="pt-8 border-t border-paleblue-border grid grid-cols-3 gap-6">
+            <!-- Stat 1 -->
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-plum font-serif">UG & PG</p>
+              <p class="text-xs sm:text-sm text-plum font-semibold mt-1">Degree programmes</p>
+            </div>
+            <!-- Stat 2 -->
+            <div class="border-l border-paleblue-border pl-6">
+              <p class="text-2xl sm:text-3xl font-extrabold text-dusty font-serif">Excellence</p>
+              <p class="text-xs sm:text-sm text-plum font-semibold mt-1">Our commitment</p>
+            </div>
+            <!-- Stat 3 -->
+            <div class="border-l border-paleblue-border pl-6">
+              <p class="text-2xl sm:text-3xl font-extrabold text-plum font-serif">Your Future</p>
+              <p class="text-xs sm:text-sm text-plum font-semibold mt-1">Our mission</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Right Column: Anthropomorphic Mascot & Campus Life Card (Solid Bright White Card) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-lilac">
+            
+            <!-- Card Header: Campus Life + Inspiring Status (Exact from Reference) -->
+            <div class="flex items-center justify-between pb-6 border-b border-paleblue-border">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-lilac"></i>
+                <span class="text-xs uppercase tracking-widest font-bold text-plum">CAMPUS LIFE</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dusty text-white text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                <span>Inspiring</span>
+              </div>
+            </div>
+
+            <!-- ANTHROPOMORPHIC SCHOLAR MASCOT: "Professor Barnaby Atlas" in Bright Solid Palette -->
+            <div class="py-6 text-center">
+              
+              <!-- Speech Bubble from the Anthropomorphic Mascot -->
+              <div class="mb-4 inline-block max-w-xs">
+                <div id="mascotSpeechBubble" class="speech-bubble font-semibold">
+                  Welcome to Brilliance Academy! Click "Login" to sign in to your dashboard.
+                </div>
+              </div>
+
+              <!-- Interactive Anthropomorphic Owl Mascot SVG with Cursor Eye Tracking (SOLID COLOURS ONLY) -->
+              <div class="mascot-container mascot-interactive-trigger float-animation group" title="Click me for campus guidance!">
+                <svg viewBox="0 0 160 160" class="mascot-owl-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Pedestal / Academic Book Base -->
+                  <rect x="42" y="132" width="76" height="12" rx="3" fill="#2D253D" stroke="#9878C2" stroke-width="2"/>
+                  <line x1="46" y1="138" x2="114" y2="138" stroke="#9878C2" stroke-width="1.5"/>
+                  
+                  <!-- Owl Body (Solid Bright Dusty Blue Robe) -->
+                  <path d="M46 75 C46 52, 114 52, 114 75 C114 114, 102 134, 80 134 C58 134, 46 114, 46 75 Z" fill="#5582B4" stroke="#436C99" stroke-width="2"/>
+                  <!-- Solid Pure White Chest Vestment -->
+                  <path d="M64 80 C64 96, 96 96, 96 80 C96 110, 80 126, 80 126 C80 126, 64 110, 64 80 Z" fill="#FFFFFF" stroke="#9878C2" stroke-width="1.5"/>
+                  <!-- Solid Bright Lilac Collegiate Tie -->
+                  <path d="M78 82 L82 82 L83 95 L80 98 L77 95 Z" fill="#9878C2"/>
+                  <circle cx="80" cy="102" r="3" fill="#9878C2"/>
+
+                  <!-- Wings / Robe Fold -->
+                  <path d="M46 76 C42 90, 48 114, 56 122" stroke="#436C99" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M114 76 C118 90, 112 114, 104 122" stroke="#436C99" stroke-width="2" stroke-linecap="round"/>
+
+                  <!-- Left Eye Socket -->
+                  <circle id="mascotLeftEye" cx="65" cy="68" r="14" fill="#FFFFFF" stroke="#9878C2" stroke-width="2.5"/>
+                  <!-- Left Iris & Tracking Pupil -->
+                  <g id="mascotLeftPupil" class="mascot-eye-pupil">
+                    <circle cx="65" cy="68" r="7" fill="#2D253D"/>
+                    <circle cx="63" cy="66" r="2.2" fill="#FFFFFF"/>
+                  </g>
+                  <!-- Left Blinking Eyelid -->
+                  <path class="mascot-eyelid" d="M51 68 C51 54, 79 54, 79 68 Z" fill="#5582B4"/>
+
+                  <!-- Right Eye Socket -->
+                  <circle id="mascotRightEye" cx="95" cy="68" r="14" fill="#FFFFFF" stroke="#9878C2" stroke-width="2.5"/>
+                  <!-- Right Iris & Tracking Pupil -->
+                  <g id="mascotRightPupil" class="mascot-eye-pupil">
+                    <circle cx="95" cy="68" r="7" fill="#2D253D"/>
+                    <circle cx="93" cy="66" r="2.2" fill="#FFFFFF"/>
+                  </g>
+                  <!-- Right Blinking Eyelid -->
+                  <path class="mascot-eyelid" d="M81 68 C81 54, 109 54, 109 68 Z" fill="#5582B4"/>
+
+                  <!-- Scholar Spectacles (Solid Bright Lilac) -->
+                  <circle cx="65" cy="68" r="14.5" fill="none" stroke="#9878C2" stroke-width="2"/>
+                  <circle cx="95" cy="68" r="14.5" fill="none" stroke="#9878C2" stroke-width="2"/>
+                  <path d="M79.5 67 C80 65, 80 65, 80.5 67" stroke="#9878C2" stroke-width="2.5" stroke-linecap="round"/>
+
+                  <!-- Owl Beak (Solid Midnight Plum) -->
+                  <polygon points="76,76 84,76 80,84" fill="#2D253D"/>
+
+                  <!-- Ear Tufts -->
+                  <polygon points="52,48 58,40 64,48" fill="#5582B4" stroke="#436C99" stroke-width="1.5"/>
+                  <polygon points="96,48 102,40 108,48" fill="#5582B4" stroke="#436C99" stroke-width="1.5"/>
+
+                  <!-- Mortarboard Academic Cap (Solid Midnight Plum & Bright Lilac) -->
+                  <!-- Cap Diamond Board -->
+                  <polygon points="80,26 122,38 80,50 38,38" fill="#2D253D" stroke="#9878C2" stroke-width="2"/>
+                  <!-- Cap Base -->
+                  <path d="M56 43 C56 52, 104 52, 104 43" fill="#436C99" stroke="#2D253D" stroke-width="1.5"/>
+                  <!-- Cap Button & Bright Lilac Tassel -->
+                  <circle cx="80" cy="38" r="3" fill="#9878C2"/>
+                  <!-- Hanging Tassel -->
+                  <path d="M80 38 C94 40, 108 44, 112 56" stroke="#9878C2" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="112" cy="57" r="2.5" fill="#9878C2"/>
+                  <line x1="112" y1="58" x2="112" y2="65" stroke="#9878C2" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <!-- Mascot Name & Role -->
+              <p class="text-xs font-bold text-dusty mt-2 tracking-wider uppercase">
+                Professor Atlas • Academy Companion
+              </p>
+              
+              <!-- Card Headline (Exact from Reference) -->
+              <h3 class="text-2xl font-bold font-serif text-plum mt-2">
+                Think. Discover. Become.
+              </h3>
+              <!-- Card Subheading (Exact from Reference) -->
+              <p class="text-sm text-plum font-medium mt-2 max-w-sm mx-auto">
+                A place to learn beyond classrooms and build a brighter tomorrow.
+              </p>
+            </div>
+
+            <!-- Campus Life Pill Tags (Exact from Reference Image 2) -->
+            <div class="flex items-center justify-center gap-2.5 pt-2 pb-5 border-b border-paleblue-border">
+              <button data-key="knowledge" class="campus-life-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-paleblue text-plum border border-paleblue-border hover:border-dusty hover:bg-lilac hover:text-white transition-all flex items-center gap-1.5 shadow-sm">
+                <span class="text-dusty">✦</span>
+                <span>Knowledge</span>
+              </button>
+              <button data-key="innovation" class="campus-life-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-paleblue text-plum border border-paleblue-border hover:border-dusty hover:bg-lilac hover:text-white transition-all flex items-center gap-1.5 shadow-sm">
+                <span class="text-dusty">✦</span>
+                <span>Innovation</span>
+              </button>
+              <button data-key="community" class="campus-life-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-paleblue text-plum border border-paleblue-border hover:border-dusty hover:bg-lilac hover:text-white transition-all flex items-center gap-1.5 shadow-sm">
+                <span class="text-dusty">✦</span>
+                <span>Community</span>
+              </button>
+            </div>
+
+            <!-- Interactive Dynamic Insight Text -->
+            <p id="campusLifeDynamicText" class="text-xs text-center text-plum font-semibold pt-3 italic min-h-[32px] transition-opacity duration-300">
+              Unlocking intellectual rigor across 14 state-of-the-art research laboratories and world-class faculty mentors.
+            </p>
+
+            <!-- Bottom Highlight Box (Exact from Reference Image 2) -->
+            <div class="mt-4 p-4 rounded-2xl bg-paleblue border border-paleblue-border flex items-center justify-between shadow-sm">
+              <div>
+                <p class="text-sm font-bold text-plum">A new chapter starts here</p>
+                <p class="text-xs text-plum font-medium mt-0.5">Your journey. Your goals. Your brilliance.</p>
+              </div>
+              <button class="open-portal-trigger p-2 rounded-xl bg-dusty text-white hover:bg-dusty-dark transition-colors">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. QUICK ACCESS SECTION (BRIGHT CLOUD WHITE & PALE BLUE CARDS)
+       ========================================================= -->
+  <section id="explore" class="py-20 bg-white border-b border-paleblue-border relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header (Exact from Reference Images 2 & 3) -->
+      <div class="mb-14">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-dusty mb-1">
+          QUICK ACCESS
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight font-serif">
+          Explore your campus
+        </h2>
+        <p class="text-base text-plum font-medium mt-2">
+          Everything you need, all in one place.
+        </p>
+      </div>
+
+      <!-- 4 Quick Access Cards (Bright Solid Pale Blue/White Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1: Academics -->
+        <div class="quick-access-card p-7 flex flex-col justify-between group">
+          <div>
+            <!-- Clean SVG Icon (Not Emoji) -->
+            <div class="w-14 h-14 rounded-2xl bg-dusty text-white flex items-center justify-center group-hover:bg-dusty-dark transition-colors shadow-sm">
+              <i data-lucide="layers" class="w-7 h-7 text-white"></i>
+            </div>
+            
+            <h3 class="text-xl font-bold text-plum mt-6 group-hover:text-dusty transition-colors">
+              Academics
+            </h3>
+            
+            <p class="text-sm text-plum font-medium mt-2.5 leading-relaxed">
+              Explore undergraduate and postgraduate programmes.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <a href="#academics" class="text-sm font-bold text-dusty group-hover:text-plum transition-colors flex items-center gap-1.5">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-paleblue text-plum border border-paleblue-border">
+              68+ Majors
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 2: Admissions -->
+        <div class="quick-access-card p-7 flex flex-col justify-between group">
+          <div>
+            <!-- Clean SVG Icon (Not Emoji) -->
+            <div class="w-14 h-14 rounded-2xl bg-dusty text-white flex items-center justify-center group-hover:bg-dusty-dark transition-colors shadow-sm">
+              <i data-lucide="file-check-2" class="w-7 h-7 text-white"></i>
+            </div>
+            
+            <h3 class="text-xl font-bold text-plum mt-6 group-hover:text-dusty transition-colors">
+              Admissions
+            </h3>
+            
+            <p class="text-sm text-plum font-medium mt-2.5 leading-relaxed">
+              Learn about admission procedures and eligibility.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <a href="#admissions" class="text-sm font-bold text-dusty group-hover:text-plum transition-colors flex items-center gap-1.5">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-lilac text-white">
+              Apply 2026
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 3: Campus -->
+        <div class="quick-access-card p-7 flex flex-col justify-between group">
+          <div>
+            <!-- Clean SVG Icon (Not Emoji) -->
+            <div class="w-14 h-14 rounded-2xl bg-dusty text-white flex items-center justify-center group-hover:bg-dusty-dark transition-colors shadow-sm">
+              <i data-lucide="landmark" class="w-7 h-7 text-white"></i>
+            </div>
+            
+            <h3 class="text-xl font-bold text-plum mt-6 group-hover:text-dusty transition-colors">
+              Campus
+            </h3>
+            
+            <p class="text-sm text-plum font-medium mt-2.5 leading-relaxed">
+              Discover facilities, events, and campus life.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <a href="#campus" class="text-sm font-bold text-dusty group-hover:text-plum transition-colors flex items-center gap-1.5">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-paleblue text-plum border border-paleblue-border">
+              120 Acres
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 4: Student Portal -->
+        <div class="quick-access-card p-7 flex flex-col justify-between group border-lilac bg-paleblue">
+          <div>
+            <!-- Clean SVG Icon (Not Emoji) -->
+            <div class="w-14 h-14 rounded-2xl bg-dusty text-white flex items-center justify-center group-hover:bg-dusty-dark transition-colors shadow-sm">
+              <i data-lucide="layout-dashboard" class="w-7 h-7 text-white"></i>
+            </div>
+            
+            <h3 class="text-xl font-bold text-plum mt-6 group-hover:text-dusty transition-colors flex items-center justify-between">
+              <span>Student Portal</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-dusty animate-ping"></span>
+            </h3>
+            
+            <p class="text-sm text-plum font-medium mt-2.5 leading-relaxed">
+              Access your personal academic dashboard.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <button class="open-portal-trigger text-sm font-bold text-dusty group-hover:text-plum transition-colors flex items-center gap-1.5">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-dusty text-white shadow-sm">
+              Live ERP
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. LIVE COLLEGE NOTICE & CIRCULAR BOARD (BRIGHT AIRY LAVENDER)
+       ========================================================= -->
+  <section id="notices" class="py-20 bg-lavender border-b border-paleblue-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-dusty mb-1">
+            <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+            <span>University Bulletin</span>
+          </div>
+          <h2 class="text-3xl font-extrabold text-plum font-serif">
+            Notices & Official Circulars
+          </h2>
+          <p class="text-sm text-plum font-medium mt-1">
+            Stay updated with current exam schedules, administrative memos, and scholarship notifications.
+          </p>
+        </div>
+
+        <!-- Filter Buttons (Solid Bright Colours) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-category="all" class="notice-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-dusty text-white shadow-sm transition-all border border-dusty">
+            All
+          </button>
+          <button data-category="academic" class="notice-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plum border border-paleblue-border hover:border-dusty transition-all">
+            Academic
+          </button>
+          <button data-category="exams" class="notice-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plum border border-paleblue-border hover:border-dusty transition-all">
+            Examinations
+          </button>
+          <button data-category="admissions" class="notice-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plum border border-paleblue-border hover:border-dusty transition-all">
+            Admissions
+          </button>
+        </div>
+      </div>
+
+      <!-- Notice List Grid (Pure White Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Notice 1: Exams -->
+        <div data-category="exams" class="notice-item bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-dusty text-white font-bold flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3 h-3 text-white"></i> Examination
+              </span>
+              <span class="text-plum font-bold">Nov 18, 2026</span>
+            </div>
+            <h4 class="text-base font-bold text-plum leading-snug">
+              Autumn Semester 2026 End-Term Examination Schedule & Hall Ticket Release
+            </h4>
+            <p class="text-xs text-plum font-medium mt-2 line-clamp-2">
+              Hall tickets for undergraduate and postgraduate examinations can now be downloaded via the Student Portal.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs text-plum font-mono font-semibold">Ref: BA/EXAM/2026/89</span>
+            <button data-doc="End-Term Timetable" class="download-circular-btn text-xs font-bold text-dusty hover:text-plum flex items-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Circular PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Notice 2: Academic -->
+        <div data-category="academic" class="notice-item bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-dusty text-white font-bold flex items-center gap-1">
+                <i data-lucide="book-open" class="w-3 h-3 text-white"></i> Academic
+              </span>
+              <span class="text-plum font-bold">Nov 15, 2026</span>
+            </div>
+            <h4 class="text-base font-bold text-plum leading-snug">
+              Spring 2027 Course Registration & Pre-Requisite Verification Guidelines
+            </h4>
+            <p class="text-xs text-plum font-medium mt-2 line-clamp-2">
+              Students are advised to review elective slots and meet faculty academic advisors prior to credit lock-in.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs text-plum font-mono font-semibold">Ref: BA/ACAD/2026/142</span>
+            <button data-doc="Spring Registration Guidelines" class="download-circular-btn text-xs font-bold text-dusty hover:text-plum flex items-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Circular PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Notice 3: Admissions -->
+        <div data-category="admissions" class="notice-item bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-lilac text-white font-bold flex items-center gap-1">
+                <i data-lucide="award" class="w-3 h-3 text-white"></i> Admissions
+              </span>
+              <span class="text-plum font-bold">Nov 12, 2026</span>
+            </div>
+            <h4 class="text-base font-bold text-plum leading-snug">
+              Dean's Merit Fellowship & International Student Grant Applications Open
+            </h4>
+            <p class="text-xs text-plum font-medium mt-2 line-clamp-2">
+              Merit-cum-means financial aid for prospective 2026–2027 cohorts is open for application submission.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs text-plum font-mono font-semibold">Ref: BA/ADM/2026/04</span>
+            <button data-doc="Scholarship Prospectus" class="download-circular-btn text-xs font-bold text-dusty hover:text-plum flex items-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Circular PDF
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. ACADEMIC PROGRAMMES & SCHOOLS (BRIGHT WHITE)
+       ========================================================= -->
+  <section id="academics" class="py-20 bg-white border-b border-paleblue-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-dusty">
+          CENTRES OF EXCELLENCE
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight font-serif mt-2">
+          World-Class Degree Programmes
+        </h2>
+        <p class="text-base text-plum font-medium mt-3">
+          Rigorous curricula designed with global industry pioneers, leading researchers, and ethical visionaries.
+        </p>
+
+        <!-- Program Category Tabs (Solid Colours) -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <button data-target="school-tech" class="program-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-dusty text-white border border-dusty transition-all flex items-center gap-2 shadow-sm">
+            <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+            <span>Computing & Artificial Intelligence</span>
+          </button>
+          <button data-target="school-biz" class="program-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-plum bg-paleblue border border-paleblue-border hover:border-dusty transition-all flex items-center gap-2">
+            <i data-lucide="briefcase" class="w-4 h-4 text-dusty"></i>
+            <span>Business & Leadership</span>
+          </button>
+          <button data-target="school-eng" class="program-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-plum bg-paleblue border border-paleblue-border hover:border-dusty transition-all flex items-center gap-2">
+            <i data-lucide="wrench" class="w-4 h-4 text-dusty"></i>
+            <span>Engineering & Robotics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panel 1: Computing & AI (Bright Pale Blue Cards) -->
+      <div id="school-tech" class="program-tab-panel grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-dusty px-2.5 py-1 rounded-md">B.Tech</span>
+              <span class="text-xs text-plum font-bold">4 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Artificial Intelligence & Machine Learning</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Master neural architectures, cognitive agents, autonomous perception, and production LLMs with industry labs.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">ABET Accredited</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-dusty px-2.5 py-1 rounded-md">B.Sc. (Hons)</span>
+              <span class="text-xs text-plum font-bold">3 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Cybersecurity & Distributed Systems</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Defend modern cloud infrastructure, cryptographic protocols, zero-trust architectures, and ethical hacking.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">Industry Partnered</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-lilac px-2.5 py-1 rounded-md">M.Tech / Ph.D.</span>
+              <span class="text-xs text-plum font-bold">2-4 Years • Research</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Quantum Computing & Advanced Data Science</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Pioneer quantum algorithms, high-performance computing, and probabilistic programming with funded fellowships.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">Full Fellowship</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tab Panel 2: Business & Leadership -->
+      <div id="school-biz" class="program-tab-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-dusty px-2.5 py-1 rounded-md">B.B.A.</span>
+              <span class="text-xs text-plum font-bold">3 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Global Business & Venture Creation</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Launch venture-backed startups and master corporate finance, international trade, and product strategy.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">AACSB Accredited</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-lilac px-2.5 py-1 rounded-md">M.B.A.</span>
+              <span class="text-xs text-plum font-bold">2 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Executive Leadership & Financial Markets</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Global immersion semesters in London & Singapore with hands-on portfolio management.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">Top 20 Worldwide</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-dusty px-2.5 py-1 rounded-md">B.Sc.</span>
+              <span class="text-xs text-plum font-bold">3 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Financial Engineering & Quantitative Economics</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Algorithmic trading, macro-economic modeling, and stochastic calculus for elite investment banking.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">Bloomberg Terminal Lab</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 3: Engineering & Robotics -->
+      <div id="school-eng" class="program-tab-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-dusty px-2.5 py-1 rounded-md">B.Tech</span>
+              <span class="text-xs text-plum font-bold">4 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Robotics & Mechatronic Engineering</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Kinematics, embedded microcontrollers, computer vision, and industrial automation.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">KUKA Robotics Lab</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-dusty px-2.5 py-1 rounded-md">B.Tech</span>
+              <span class="text-xs text-plum font-bold">4 Years • Full-Time</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Renewable Energy & Sustainable Systems</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Pioneering clean tech, grid resilience, battery chemistry, and carbon-neutral thermodynamics.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">Net-Zero Campus Project</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-paleblue p-7 rounded-2xl border border-paleblue-border shadow-sm hover:shadow-md hover:border-lilac transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white bg-lilac px-2.5 py-1 rounded-md">M.S. / Ph.D.</span>
+              <span class="text-xs text-plum font-bold">2-5 Years • Research</span>
+            </div>
+            <h4 class="text-lg font-bold text-plum mt-4">Aerospace Propulsion & Space Systems</h4>
+            <p class="text-xs text-plum font-medium mt-2 leading-relaxed">
+              Orbital mechanics, supersonic aerodynamics, and satellite communications in collaboration with space agencies.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paleblue-border flex items-center justify-between">
+            <span class="text-xs font-bold text-dusty">Wind Tunnel Access</span>
+            <a href="#admissions" class="text-xs font-bold text-plum hover:text-dusty flex items-center gap-1">
+              Curriculum <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. CAMPUS LIFE & FACILITIES (BRIGHT AIRY LAVENDER)
+       ========================================================= -->
+  <section id="campus" class="py-20 bg-lavender border-b border-paleblue-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-dusty">
+            DISCOVER OUR COLLEGE
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-plum font-serif leading-tight">
+            An Inspiring Habitat Designed for Academic Greatness
+          </h2>
+          <p class="text-plum font-medium text-sm sm:text-base leading-relaxed">
+            Spanning over 120 pristine acres of collegiate grounds, Brilliance Academy harmonizes historic architecture with modern research centers, athletic pavilions, and residential halls.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-dusty text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-plum">24/7 Digital Research Library</h4>
+                <p class="text-xs text-plum font-medium mt-0.5">Over 450,000 volumes, private study pods, and IEEE/ACM direct access.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-dusty text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="trophy" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-plum">Olympic Standard Sports Arena</h4>
+                <p class="text-xs text-plum font-medium mt-0.5">Aquatics center, FIFA-grade turf, indoor tennis courts, and fitness clinics.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-dusty text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="globe-2" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-plum">Diverse Global Community</h4>
+                <p class="text-xs text-plum font-medium mt-0.5">Scholars representing 54 countries and 70+ student-led cultural societies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="grid grid-cols-2 gap-4">
+            
+            <div class="bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm flex flex-col justify-between">
+              <div class="w-10 h-10 rounded-xl bg-paleblue text-dusty flex items-center justify-center mb-4 border border-paleblue-border">
+                <i data-lucide="microscope" class="w-5 h-5"></i>
+              </div>
+              <p class="text-2xl font-bold text-plum font-serif">18+</p>
+              <p class="text-xs font-bold text-plum mt-1">Specialized Research Labs</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm flex flex-col justify-between">
+              <div class="w-10 h-10 rounded-xl bg-paleblue text-dusty flex items-center justify-center mb-4 border border-paleblue-border">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <p class="text-2xl font-bold text-plum font-serif">Top 1%</p>
+              <p class="text-xs font-bold text-plum mt-1">Global University Ranking</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm flex flex-col justify-between">
+              <div class="w-10 h-10 rounded-xl bg-paleblue text-dusty flex items-center justify-center mb-4 border border-paleblue-border">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </div>
+              <p class="text-2xl font-bold text-plum font-serif">98.4%</p>
+              <p class="text-xs font-bold text-plum mt-1">Placement Rate Within 6 Months</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-paleblue-border shadow-sm flex flex-col justify-between">
+              <div class="w-10 h-10 rounded-xl bg-paleblue text-dusty flex items-center justify-center mb-4 border border-paleblue-border">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <p class="text-2xl font-bold text-plum font-serif">12 : 1</p>
+              <p class="text-xs font-bold text-plum mt-1">Student-to-Faculty Ratio</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. ADMISSIONS & APPLICATION CALLOUT (BRIGHT PALE BLUE)
+       ========================================================= -->
+  <section id="admissions" class="py-16 bg-white border-b border-paleblue-border relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-paleblue rounded-3xl border-2 border-lilac p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-md">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dusty text-white text-xs font-bold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i> Admissions 2026-27 Open
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-serif text-plum">
+            Take the First Step Toward Your Brilliance
+          </h2>
+          <p class="text-plum font-medium text-sm leading-relaxed">
+            Apply online in four simple steps: fill your academic portfolio, upload transcripts, schedule an advisory interview, and receive admission decisions.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+          <button onclick="showToast('Admissions Portal', 'Admissions application form loaded. Ready for Fall 2026!')" class="btn-primary-dusty px-7 py-3.5 rounded-xl font-bold text-sm tracking-wide flex items-center gap-2">
+            <span>Apply Online Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showToast('Prospectus', 'Downloading Brilliance Academy Prospectus 2026 (PDF).')" class="btn-outline-plum px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4 text-dusty"></i>
+            <span>Download Prospectus</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. CONTACT & EMERGENCY ASSISTANCE (BRIGHT WHITE)
+       ========================================================= -->
+  <section id="contact" class="py-16 bg-white border-b border-paleblue-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-paleblue border border-paleblue-border">
+          <div class="w-12 h-12 rounded-xl bg-dusty text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="map-pin" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-plum">Campus Location</h4>
+            <p class="text-xs text-plum font-medium mt-1 leading-relaxed">
+              Brilliance University Park, 400 Academic Way, Cambridge, MA 02138
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-paleblue border border-paleblue-border">
+          <div class="w-12 h-12 rounded-xl bg-dusty text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="phone-call" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-plum">Admissions & Helpline</h4>
+            <p class="text-xs text-plum font-medium mt-1">
+              Tel: +1 (800) 456-BRIL<br>
+              Direct: +1 (617) 555-0199
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-5 rounded-2xl bg-paleblue border border-paleblue-border">
+          <div class="w-12 h-12 rounded-xl bg-dusty text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="mail" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-plum">Electronic Registrar</h4>
+            <p class="text-xs text-plum font-medium mt-1">
+              General: info@brilliance.edu<br>
+              Admissions: admissions@brilliance.edu
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. COLLEGE PORTAL FOOTER (BRIGHT PALE BLUE)
+       ========================================================= -->
+  <footer class="bg-paleblue text-plum pt-16 pb-12 border-t border-paleblue-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Footer Top Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-paleblue-border">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-dusty border border-lilac flex items-center justify-center">
+              <span class="font-crest font-bold text-xl text-white">B</span>
+            </div>
+            <div>
+              <p class="font-serif font-bold text-xl text-plum">Brilliance Academy</p>
+              <p class="text-[10px] tracking-widest text-dusty font-bold uppercase">LEARN · GROW · EXCEL</p>
+            </div>
+          </div>
+          <p class="text-xs text-plum font-medium max-w-sm leading-relaxed">
+            Chartered to advance global knowledge, inspire compassionate leadership, and foster groundbreaking scientific and cultural innovation.
+          </p>
+          <div class="flex items-center gap-3 text-plum text-xs font-bold">
+            <span class="px-2.5 py-1 rounded bg-white border border-paleblue-border">NAAC A++</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-paleblue-border">AACSB</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-paleblue-border">ABET</span>
+          </div>
+        </div>
+
+        <!-- Academic Portals -->
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-dusty">Portals & Systems</p>
+          <ul class="space-y-2 text-xs font-medium text-plum">
+            <li><button class="open-portal-trigger hover:text-dusty transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-dusty"></i> Student ERP Dashboard</button></li>
+            <li><a href="#notices" class="hover:text-dusty transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-dusty"></i> Examination Circulars</a></li>
+            <li><a href="#campus" class="hover:text-dusty transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-dusty"></i> Digital Library Catalog</a></li>
+            <li><a href="#admissions" class="hover:text-dusty transition-colors flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-dusty"></i> Fee Payment Gateway</a></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-dusty">Quick Access</p>
+          <ul class="space-y-2 text-xs font-medium text-plum">
+            <li><a href="#academics" class="hover:text-dusty transition-colors">Academics</a></li>
+            <li><a href="#admissions" class="hover:text-dusty transition-colors">Admissions</a></li>
+            <li><a href="#campus" class="hover:text-dusty transition-colors">Campus Life</a></li>
+            <li><a href="#contact" class="hover:text-dusty transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Campus Safety -->
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-dusty">Campus Safety</p>
+          <p class="text-xs text-plum font-medium">
+            Campus Security 24/7 Helpline:<br>
+            <strong class="text-dusty font-mono font-bold">+1 (617) 555-HELP</strong>
+          </p>
+          <p class="text-[11px] text-plum">
+            Anti-Ragging Committee & Student Ombudsman Active.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom Copyright (Exact Copy from Reference Image 3) -->
+      <div class="pt-8 text-center space-y-2">
+        <p class="text-xs text-plum font-semibold tracking-wide">
+          © 2026 Brilliance Academy. All rights reserved.
+        </p>
+        <p class="text-xs text-dusty font-serif italic">
+          Designed for learning. Built for the future.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       11. PORTAL LOGIN MODAL (THREE ROLE SECTIONS, NO FAKE PROFILE)
+       ========================================================= -->
+  <div id="studentPortalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div id="portalModalBackdrop" class="modal-overlay absolute inset-0"></div>
+
+    <!-- Modal Content -->
+    <div class="relative bg-white w-full max-w-5xl rounded-3xl shadow-2xl border-2 border-lilac overflow-hidden z-10 max-h-[92vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="bg-dusty text-white px-6 py-5 flex items-center justify-between border-b border-dusty-dark">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white border border-lilac flex items-center justify-center">
+            <span class="font-crest font-bold text-xl text-dusty">B</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <span>Brilliance Academy Login</span>
+            </h3>
+            <p class="text-xs text-white/90">Choose your login section: Students, Teaching/Non-Teaching Staff, or Others</p>
+          </div>
+        </div>
+        <button id="closePortalModal" class="p-2 rounded-xl text-white hover:bg-dusty-dark transition-colors" aria-label="Close Portal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body: Three Login Sections -->
+      <div class="p-6 overflow-y-auto bg-lavender">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Section 1: Students -->
+          <section class="bg-white p-5 rounded-2xl border-2 border-paleblue-border shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-dusty"></i>
+                <h4 class="text-sm font-bold text-plum">Students</h4>
+              </div>
+              <p class="text-[11px] text-plum-muted mb-4">Sign in to access your Student Portal page.</p>
+              <form class="portal-login-form space-y-3" data-section="student" autocomplete="off">
+                <div>
+                  <label class="block text-xs font-bold text-plum mb-1">Username or Email</label>
+                  <input name="email" type="text" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" required placeholder="username or email"
+                    class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum focus:outline-none focus:ring-2 focus:ring-dusty">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-plum mb-1">Password</label>
+                  <input name="password" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required placeholder="Your password"
+                    class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum focus:outline-none focus:ring-2 focus:ring-dusty">
+                </div>
+                <button type="submit" class="w-full btn-primary-dusty px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                  <span>Student Sign In</span>
+                </button>
+                <p class="login-status-msg text-xs font-semibold min-h-[16px]" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+
+          <!-- Section 2: Teaching / Non-Teaching Staff -->
+          <section class="bg-white p-5 rounded-2xl border-2 border-paleblue-border shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="users" class="w-4 h-4 text-lilac"></i>
+                <h4 class="text-sm font-bold text-plum">Teaching / Non-Teaching Staff</h4>
+              </div>
+              <p class="text-[11px] text-plum-muted mb-4">Sign in for faculty and non-teaching staff pages.</p>
+              <form class="portal-login-form space-y-3" data-section="staff" autocomplete="off">
+                <div>
+                  <label class="block text-xs font-bold text-plum mb-1">Username or Email</label>
+                  <input name="email" type="text" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" required placeholder="username or email"
+                    class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum focus:outline-none focus:ring-2 focus:ring-lilac">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-plum mb-1">Password</label>
+                  <input name="password" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required placeholder="Your password"
+                    class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum focus:outline-none focus:ring-2 focus:ring-lilac">
+                </div>
+                <button type="submit" class="w-full btn-accent-lilac px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                  <span>Staff Sign In</span>
+                </button>
+                <p class="login-status-msg text-xs font-semibold min-h-[16px]" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+
+          <!-- Section 3: Others -->
+          <section class="bg-white p-5 rounded-2xl border-2 border-paleblue-border shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="landmark" class="w-4 h-4 text-plum"></i>
+                <h4 class="text-sm font-bold text-plum">Others</h4>
+              </div>
+              <p class="text-[11px] text-plum-muted mb-4">Sign in under the Others section.</p>
+              <form class="portal-login-form space-y-3" data-section="others" autocomplete="off">
+                <div>
+                  <label class="block text-xs font-bold text-plum mb-1">Username or Email</label>
+                  <input name="email" type="text" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" required placeholder="username or email"
+                    class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum focus:outline-none focus:ring-2 focus:ring-plum">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-plum mb-1">Password</label>
+                  <input name="password" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required placeholder="Your password"
+                    class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum focus:outline-none focus:ring-2 focus:ring-plum">
+                </div>
+                <button type="submit" class="w-full btn-outline-plum px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                  <span>Sign In</span>
+                </button>
+                <p class="login-status-msg text-xs font-semibold min-h-[16px]" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-white px-6 py-4 border-t border-paleblue-border flex items-center justify-between">
+        <a href="/forgot-password/" class="text-xs font-bold text-dusty hover:underline">
+          Forgot password? Reset with OTP
+        </a>
+        <button onclick="document.getElementById('studentPortalModal').classList.add('hidden'); document.body.style.overflow='';" class="px-5 py-2 rounded-xl bg-dusty text-white text-xs font-bold hover:bg-dusty-dark transition-colors shadow-sm">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       12. CAMPUS DIRECTORY SEARCH MODAL (CMD/CTRL + K)
+       ========================================================= -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-4">
+    <!-- Backdrop -->
+    <div onclick="document.getElementById('searchModal').classList.add('hidden'); document.body.style.overflow='';" class="modal-overlay absolute inset-0"></div>
+
+    <div class="relative bg-white w-full max-w-2xl rounded-2xl shadow-2xl border-2 border-lilac overflow-hidden z-10">
+      
+      <!-- Search Input Header -->
+      <div class="p-4 border-b border-paleblue-border flex items-center gap-3 bg-paleblue">
+        <i data-lucide="search" class="w-5 h-5 text-dusty"></i>
+        <input id="campusSearchInput" type="text" placeholder="Search programmes, circulars, faculty, or portal services..." class="w-full text-sm text-plum bg-transparent placeholder:text-plum/60 font-semibold focus:outline-none">
+        <kbd class="text-xs bg-white text-plum px-2 py-0.5 rounded font-mono border border-paleblue-border">ESC</kbd>
+        <button id="closeSearchModal" class="p-1 rounded text-plum hover:text-dusty">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Search Results Container -->
+      <div id="searchResultsContainer" class="p-3 max-h-96 overflow-y-auto space-y-1 bg-white">
+        <!-- Default Suggestions -->
+        <a href="#academics" class="flex items-center justify-between p-3 rounded-xl hover:bg-paleblue border border-transparent hover:border-paleblue-border transition-colors">
+          <div>
+            <p class="text-sm font-bold text-plum">B.Tech in Artificial Intelligence & Data Science</p>
+            <p class="text-xs text-dusty font-bold">Program · School of Computing</p>
+          </div>
+          <span class="text-xs text-plum font-semibold flex items-center gap-1">Jump to <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-dusty"></i></span>
+        </a>
+
+        <a href="#notices" class="flex items-center justify-between p-3 rounded-xl hover:bg-paleblue border border-transparent hover:border-paleblue-border transition-colors">
+          <div>
+            <p class="text-sm font-bold text-plum">Semester V Final Examination Schedule & Hall Tickets</p>
+            <p class="text-xs text-dusty font-bold">Notice · Controller of Examinations</p>
+          </div>
+          <span class="text-xs text-plum font-semibold flex items-center gap-1">Jump to <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-dusty"></i></span>
+        </a>
+
+        <a href="#admissions" class="flex items-center justify-between p-3 rounded-xl hover:bg-paleblue border border-transparent hover:border-paleblue-border transition-colors">
+          <div>
+            <p class="text-sm font-bold text-plum">Merit-Based Scholarships & Financial Aid 2026</p>
+            <p class="text-xs text-dusty font-bold">Finance · Student Affairs</p>
+          </div>
+          <span class="text-xs text-plum font-semibold flex items-center gap-1">Jump to <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-dusty"></i></span>
+        </a>
+      </div>
+
+      <div class="p-3 bg-paleblue text-[11px] text-plum font-semibold flex items-center justify-between border-t border-paleblue-border">
+        <span>Press <kbd class="font-mono bg-white px-1 rounded border">↑</kbd> <kbd class="font-mono bg-white px-1 rounded border">↓</kbd> to navigate, <kbd class="font-mono bg-white px-1 rounded border">ESC</kbd> to dismiss</span>
+        <span>Brilliance Academy Directory</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       13. FLOATING ANTHROPOMORPHIC COMPANION BUTTON (SOLID COLOURS)
+       ========================================================= -->
+  <div class="fixed bottom-6 left-6 z-40 hidden sm:block">
+    <button onclick="document.querySelector('.mascot-interactive-trigger')?.click();" class="p-3 rounded-2xl bg-white text-plum border-2 border-lilac shadow-lg hover:bg-paleblue transition-all flex items-center gap-3 group">
+      <div class="w-8 h-8 rounded-xl bg-dusty flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+      </div>
+      <div class="text-left pr-1">
+        <p class="text-[11px] font-bold text-dusty uppercase tracking-wider">Ask Professor Atlas</p>
+        <p class="text-[11px] text-plum font-medium">Academy Guide</p>
+      </div>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

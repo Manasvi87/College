@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Brilliance Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cloud: '#FFFFFF', lavender: '#F1EDFA',
+            dusty: { DEFAULT: '#5582B4', dark: '#436C99', light: '#729CCB' },
+            lilac: { DEFAULT: '#9878C2', dark: '#8461B0', light: '#BC9FE2' },
+            plum: { DEFAULT: '#2D253D', muted: '#5E5375' },
+            paleblue: { DEFAULT: '#F4F8FD', border: '#DDE6F2', hover: '#E9F1FA' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-lavender text-plum min-h-screen flex flex-col">
+
+  <!-- Super Admin Impersonation Banner -->
+  <div id="superadminImpersonationBanner" class="hidden bg-plum text-white px-4 py-2.5 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-lilac-light"></i>
+        <span>
+          Admin Shift Mode active (signed in originally as <strong id="originalSuperAdminEmail"></strong>).
+        </span>
+      </div>
+      <button id="returnSuperAdminBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-lilac text-white font-bold hover:bg-lilac-dark transition-colors">
+        Return to Admin Page →
+      </button>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <header class="bg-white border-b border-paleblue-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <a href="/" class="w-11 h-11 rounded-xl bg-dusty border-2 border-lilac flex items-center justify-center shadow-sm">
+          <span class="font-crest font-bold text-2xl text-white">B</span>
+        </a>
+        <div>
+          <p class="font-serif font-bold text-lg sm:text-xl text-plum">Student Portal</p>
+          <p class="text-[11px] font-bold text-dusty uppercase tracking-wider" data-user-role>Student</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/change-password/" class="btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          <span>Change Password</span>
+        </a>
+        <button type="button" class="open-password-switch-btn btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          <span>Switch Account</span>
+        </button>
+        <button type="button" class="logout-action-btn btn-outline-plum px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Profile Summary Card -->
+    <section class="bg-white rounded-3xl border-2 border-paleblue-border shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-dusty text-white flex items-center justify-center text-2xl font-bold font-serif shadow-sm" data-user-initials>
+          ST
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl font-bold font-serif text-plum" data-user-name>Loading...</h1>
+            <span id="studentRollBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-paleblue text-dusty border border-paleblue-border font-mono font-bold">Roll: —</span>
+          </div>
+          <p class="text-xs text-plum-muted font-semibold mt-1" data-user-email></p>
+          <p id="studentProgramLine" class="text-xs font-bold text-dusty mt-1"></p>
+        </div>
+      </div>
+      <div class="text-left md:text-right text-xs text-plum-muted space-y-1">
+        <p><strong>Enrollment:</strong> <span id="studentStatusVal" class="text-plum font-bold">—</span></p>
+        <p><strong>Last Login:</strong> <span data-user-last-login>—</span></p>
+      </div>
+    </section>
+
+    <!-- Academic Vitals (From Database) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Department</p>
+        <p id="studentDeptVal" class="text-lg font-extrabold text-plum mt-1">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Semester &amp; Batch</p>
+        <p id="studentSemBatchVal" class="text-lg font-extrabold text-dusty mt-1">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">CGPA</p>
+        <p id="studentCgpaVal" class="text-lg font-extrabold text-plum mt-1">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Attendance</p>
+        <p id="studentAttendanceVal" class="text-lg font-extrabold text-dusty mt-1">—</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-5 bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+        <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+          <i data-lucide="user-cog" class="w-4 h-4 text-dusty"></i>
+          <span>My Profile Details</span>
+        </h2>
+        <form id="profileUpdateForm" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">First Name</label>
+              <input name="first_name" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Last Name</label>
+              <input name="last_name" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Phone Number</label>
+            <input name="phone" type="text" placeholder="+91 / +1 ..." class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Guardian Name</label>
+            <input name="guardian_name" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Guardian Phone</label>
+              <input name="guardian_phone" type="text" placeholder="+91 / +1 ..." class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Guardian Email</label>
+              <input name="guardian_email" type="email" placeholder="guardian@example.com" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Residential Address</label>
+            <textarea name="address" rows="2" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum"></textarea>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <button type="submit" class="btn-primary-dusty px-5 py-2.5 rounded-xl text-xs font-bold">
+              Save Details
+            </button>
+            <span id="profileUpdateStatus" class="text-xs font-semibold"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Enrolled Subjects & Fee Records -->
+      <section class="lg:col-span-7 space-y-6">
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="book-open" class="w-4 h-4 text-dusty"></i>
+            <span>My Enrolled Subjects</span>
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+                  <th class="py-2 pr-3">Subject</th>
+                  <th class="py-2 pr-3">Subject Dept</th>
+                  <th class="py-2 pr-3">Teacher</th>
+                  <th class="py-2">Credits</th>
+                </tr>
+              </thead>
+              <tbody id="studentEnrollmentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="receipt" class="w-4 h-4 text-dusty"></i>
+            <span>My Fee Records</span>
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+                  <th class="py-2 pr-3">Fee Title</th>
+                  <th class="py-2 pr-3">Term</th>
+                  <th class="py-2 pr-3">Total</th>
+                  <th class="py-2 pr-3">Paid</th>
+                  <th class="py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentFeesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Password-Required Switch Account Modal -->
+  <div id="passwordSwitchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-overlay absolute inset-0" onclick="document.getElementById('passwordSwitchModal').classList.add('hidden')"></div>
+    <div class="relative bg-white w-full max-w-md rounded-3xl border-2 border-lilac shadow-2xl p-6 z-10">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold font-serif text-plum">Switch Account</h3>
+        <button id="closePasswordSwitchModal" type="button" class="p-1 text-plum-muted hover:text-plum">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-plum-muted mb-4">
+        Password verification is required to switch accounts. Only Super Admin can switch without a password.
+      </p>
+      <form id="passwordSwitchForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1">Target Username or Email</label>
+          <input name="email" type="text" required placeholder="username or user@brilliance.edu" class="w-full px-3 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1">Target Account Password</label>
+          <input name="password" type="password" required placeholder="Enter password" class="w-full px-3 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+        </div>
+        <button type="submit" class="w-full btn-primary-dusty py-2.5 rounded-xl text-xs font-bold">
+          Verify Password &amp; Switch
+        </button>
+        <p id="passwordSwitchMsg" class="text-xs font-semibold min-h-[16px]"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/portal.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.BrilliancePortal.initRolePortal({
+        expectedRole: "STUDENT",
+        onReady: async () => {
+          const data = await window.BrilliancePortal.apiFetch("/api/v1/portal/student/");
+          const p = data.user.profile || {};
+          const esc = window.BrilliancePortal.escapeHtml;
+
+          document.getElementById("studentRollBadge").textContent = `Roll: ${p.roll_number || "Not assigned"}`;
+          document.getElementById("studentProgramLine").textContent = `${p.program || "Undecided"} • Semester ${p.semester || 1}`;
+          document.getElementById("studentStatusVal").textContent = p.enrollment_status || "Active";
+          document.getElementById("studentDeptVal").textContent = p.department || "General Studies";
+          document.getElementById("studentSemBatchVal").textContent = `Sem ${p.semester || 1} (${p.batch_year || "2026"})`;
+          document.getElementById("studentCgpaVal").textContent = p.cgpa !== null && p.cgpa !== undefined ? p.cgpa : "Not recorded";
+          document.getElementById("studentAttendanceVal").textContent = p.attendance_percentage !== null && p.attendance_percentage !== undefined ? `${p.attendance_percentage}%` : "Not recorded";
+
+          const enrBody = document.getElementById("studentEnrollmentsBody");
+          const enrollments = data.enrollments || [];
+          if (!enrollments.length) {
+            enrBody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-plum-muted">No subjects enrolled yet.</td></tr>`;
+          } else {
+            enrBody.innerHTML = enrollments.map((e) => `
+              <tr class="border-b border-paleblue-border last:border-0 text-xs">
+                <td class="py-2.5 pr-3 font-bold text-plum">
+                  ${esc(e.subject_code)}: ${esc(e.subject_title)}
+                  ${e.is_elective ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-lavender text-lilac-dark text-[10px]">Elective</span>` : ""}
+                </td>
+                <td class="py-2.5 pr-3">${esc(e.subject_department)}</td>
+                <td class="py-2.5 pr-3">${esc(e.teacher_name)} <span class="text-plum-muted">${e.teacher_department ? `(${esc(e.teacher_department)})` : ""}</span></td>
+                <td class="py-2.5 font-mono">${esc(e.credits)}</td>
+              </tr>
+            `).join("");
+          }
+
+          const feesBody = document.getElementById("studentFeesBody");
+          const records = data.fee_records || [];
+          if (!records.length) {
+            feesBody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-plum-muted">No fee records found for your account.</td></tr>`;
+          } else {
+            feesBody.innerHTML = records.map((r) => `
+              <tr class="border-b border-paleblue-border last:border-0 text-xs">
+                <td class="py-2.5 pr-3 font-bold text-plum">${esc(r.title)}</td>
+                <td class="py-2.5 pr-3 text-plum">${esc(r.academic_term)}</td>
+                <td class="py-2.5 pr-3 font-mono">${esc(r.total_amount)}</td>
+                <td class="py-2.5 pr-3 font-mono">${esc(r.paid_amount)}</td>
+                <td class="py-2.5"><span class="px-2 py-0.5 rounded-full bg-paleblue text-dusty font-bold">${esc(r.status)}</span></td>
+              </tr>
+            `).join("");
+          }
+        },
+      });
+    });
+  </script>
+</body>
+</html>

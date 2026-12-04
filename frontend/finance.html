@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Department Portal | Brilliance Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cloud: '#FFFFFF', lavender: '#F1EDFA',
+            dusty: { DEFAULT: '#5582B4', dark: '#436C99', light: '#729CCB' },
+            lilac: { DEFAULT: '#9878C2', dark: '#8461B0', light: '#BC9FE2' },
+            plum: { DEFAULT: '#2D253D', muted: '#5E5375' },
+            paleblue: { DEFAULT: '#F4F8FD', border: '#DDE6F2', hover: '#E9F1FA' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-lavender text-plum min-h-screen flex flex-col">
+
+  <!-- Super Admin Impersonation Banner -->
+  <div id="superadminImpersonationBanner" class="hidden bg-plum text-white px-4 py-2.5 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-lilac-light"></i>
+        <span>Admin Shift Mode active (originally signed in as <strong id="originalSuperAdminEmail"></strong>).</span>
+      </div>
+      <button id="returnSuperAdminBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-lilac text-white font-bold hover:bg-lilac-dark transition-colors">
+        Return to Admin Page →
+      </button>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <header class="bg-white border-b border-paleblue-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <a href="/" class="w-11 h-11 rounded-xl bg-plum border-2 border-lilac flex items-center justify-center shadow-sm">
+          <span class="font-crest font-bold text-2xl text-white">B</span>
+        </a>
+        <div>
+          <p class="font-serif font-bold text-lg sm:text-xl text-plum">Finance Department Portal</p>
+          <p class="text-[11px] font-bold text-dusty uppercase tracking-wider" data-user-role>Finance Department</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/change-password/" class="btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          <span>Change Password</span>
+        </a>
+        <button type="button" class="open-password-switch-btn btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+          <span>Switch Account</span>
+        </button>
+        <button type="button" class="logout-action-btn btn-outline-plum px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Profile Summary -->
+    <section class="bg-white rounded-3xl border-2 border-paleblue-border shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-plum text-white flex items-center justify-center text-2xl font-bold font-serif shadow-sm" data-user-initials>
+          FN
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl font-bold font-serif text-plum" data-user-name>Loading...</h1>
+            <span id="finEmpBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-paleblue text-plum border border-paleblue-border font-mono font-bold">EMP: —</span>
+          </div>
+          <p class="text-xs text-plum-muted font-semibold mt-1" data-user-email></p>
+          <p id="finDesigLine" class="text-xs font-bold text-dusty mt-1"></p>
+        </div>
+      </div>
+      <div class="text-left md:text-right text-xs text-plum-muted space-y-1">
+        <p><strong>Approval Limit:</strong> <span id="finLimitVal" class="text-plum font-bold">—</span></p>
+        <p><strong>Last Login:</strong> <span data-user-last-login>—</span></p>
+      </div>
+    </section>
+
+    <!-- Finance KPIs -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Total Billed</p>
+        <p id="finTotalBilled" class="text-2xl font-extrabold text-plum mt-1 font-serif">0.00</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Total Collected</p>
+        <p id="finTotalCollected" class="text-2xl font-extrabold text-dusty mt-1 font-serif">0.00</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Fee Records Count</p>
+        <p id="finRecordCount" class="text-2xl font-extrabold text-plum mt-1 font-serif">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Total Net Payroll</p>
+        <p id="finTotalPayroll" class="text-2xl font-extrabold text-plum mt-1 font-serif">0.00</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-5 shadow-sm">
+        <p class="text-xs font-bold text-plum-muted uppercase">Salary Disbursed</p>
+        <p id="finTotalSalaryPaid" class="text-2xl font-extrabold text-dusty mt-1 font-serif">0.00</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Create Fee & Salary Records + Profile Update -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-dusty"></i>
+            <span>Add Student Fee Record</span>
+          </h2>
+          <form id="createFeeRecordForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Student</label>
+              <select id="feeStudentSelect" name="student_id" required class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+                <option value="">Select student...</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Fee Title</label>
+              <input name="title" type="text" required placeholder="Semester 1 Tuition Fee" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Academic Term</label>
+                <input name="academic_term" type="text" value="2026-27" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Due Date</label>
+                <input name="due_date" type="date" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Total Amount</label>
+                <input name="total_amount" type="number" step="0.01" min="0" required placeholder="50000" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Paid Amount</label>
+                <input name="paid_amount" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="submit" class="btn-primary-dusty px-5 py-2.5 rounded-xl text-xs font-bold">
+                Save Fee Record
+              </button>
+              <span id="createFeeStatus" class="text-xs font-semibold"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="banknote" class="w-4 h-4 text-dusty"></i>
+            <span>Add Staff Salary Record</span>
+          </h2>
+          <form id="createSalaryRecordForm" class="space-y-3">
+            <input type="hidden" name="record_type" value="salary">
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Staff Member</label>
+              <select id="salaryStaffSelect" name="staff_id" required class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+                <option value="">Select staff member...</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Salary Title</label>
+              <input name="title" type="text" required placeholder="Monthly Salary" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Pay Period</label>
+                <input name="pay_period" type="text" value="2026-11" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Payment Date</label>
+                <input name="payment_date" type="date" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Base Salary</label>
+                <input name="base_salary" type="number" step="0.01" min="0" required placeholder="45000" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Allowances</label>
+                <input name="allowances" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Deductions</label>
+                <input name="deductions" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Paid Amount</label>
+                <input name="paid_amount" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="submit" class="btn-primary-dusty px-5 py-2.5 rounded-xl text-xs font-bold">
+                Save Salary Record
+              </button>
+              <span id="createSalaryStatus" class="text-xs font-semibold"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="user-cog" class="w-4 h-4 text-dusty"></i>
+            <span>My Finance Profile Details</span>
+          </h2>
+          <form id="profileUpdateForm" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">First Name</label>
+                <input name="first_name" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Last Name</label>
+                <input name="last_name" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Phone</label>
+              <input name="phone" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Finance Section</label>
+              <input name="section" type="text" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="submit" class="btn-outline-plum px-5 py-2 rounded-xl text-xs font-bold">
+                Save Details
+              </button>
+              <span id="profileUpdateStatus" class="text-xs font-semibold"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Fee Records & Activity Logs -->
+      <section class="lg:col-span-7 space-y-6">
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-dusty"></i>
+            <span>All Student Fee Records</span>
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+                  <th class="py-2 pr-3">Student</th>
+                  <th class="py-2 pr-3">Title</th>
+                  <th class="py-2 pr-3">Total</th>
+                  <th class="py-2 pr-3">Paid</th>
+                  <th class="py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody id="financeRecordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="banknote" class="w-4 h-4 text-dusty"></i>
+            <span>All Staff Salary Records</span>
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+                  <th class="py-2 pr-3">Staff Member</th>
+                  <th class="py-2 pr-3">Title &amp; Period</th>
+                  <th class="py-2 pr-3">Net</th>
+                  <th class="py-2 pr-3">Paid</th>
+                  <th class="py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody id="salaryRecordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Password-Required Switch Account Modal -->
+  <div id="passwordSwitchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-overlay absolute inset-0" onclick="document.getElementById('passwordSwitchModal').classList.add('hidden')"></div>
+    <div class="relative bg-white w-full max-w-md rounded-3xl border-2 border-lilac shadow-2xl p-6 z-10">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold font-serif text-plum">Switch Account</h3>
+        <button id="closePasswordSwitchModal" type="button" class="p-1 text-plum-muted hover:text-plum">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-plum-muted mb-4">
+        Password verification is required to switch accounts. Only Super Admin can switch without a password.
+      </p>
+      <form id="passwordSwitchForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1">Target Username or Email</label>
+          <input name="email" type="text" required placeholder="username or user@brilliance.edu" class="w-full px-3 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1">Target Account Password</label>
+          <input name="password" type="password" required placeholder="Enter password" class="w-full px-3 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+        </div>
+        <button type="submit" class="w-full btn-primary-dusty py-2.5 rounded-xl text-xs font-bold">
+          Verify Password &amp; Switch
+        </button>
+        <p id="passwordSwitchMsg" class="text-xs font-semibold min-h-[16px]"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/portal.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      async function loadFinanceData() {
+        const data = await window.BrilliancePortal.apiFetch("/api/v1/portal/finance/");
+        const esc = window.BrilliancePortal.escapeHtml;
+        const p = data.user.profile || {};
+
+        document.getElementById("finEmpBadge").textContent = `EMP: ${p.employee_id || "Not assigned"}`;
+        document.getElementById("finDesigLine").textContent = `${p.designation || "Finance Officer"} • ${p.section || "Student Fee & Payroll"}`;
+        document.getElementById("finLimitVal").textContent = p.approval_limit || "0.00";
+        document.getElementById("finTotalBilled").textContent = data.summary.total_billed;
+        document.getElementById("finTotalCollected").textContent = data.summary.total_collected;
+        document.getElementById("finRecordCount").textContent = data.summary.record_count;
+        const salSum = data.salary_summary || {};
+        document.getElementById("finTotalPayroll").textContent = salSum.total_payroll || "0.00";
+        document.getElementById("finTotalSalaryPaid").textContent = salSum.total_paid || "0.00";
+
+        const studentSelect = document.getElementById("feeStudentSelect");
+        const students = data.students || [];
+        studentSelect.innerHTML = `<option value="">Select student...</option>` + students.map(
+          (s) => `<option value="${esc(s.id)}">${esc(s.full_name)}${s.roll_number ? ` · ${esc(s.roll_number)}` : ""} (${esc(s.email)})</option>`
+        ).join("");
+
+        const staffSelect = document.getElementById("salaryStaffSelect");
+        const staffMembers = data.staff_members || [];
+        staffSelect.innerHTML = `<option value="">Select staff member...</option>` + staffMembers.map(
+          (m) => `<option value="${esc(m.id)}">${esc(m.full_name)} • ${esc(m.role)} (${esc(m.email)})</option>`
+        ).join("");
+
+        const recordsBody = document.getElementById("financeRecordsBody");
+        const records = data.fee_records || [];
+        if (!records.length) {
+          recordsBody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-plum-muted">No fee records found yet.</td></tr>`;
+        } else {
+          recordsBody.innerHTML = records.map((r) => `
+            <tr class="border-b border-paleblue-border last:border-0 text-xs">
+              <td class="py-2.5 pr-3 font-bold text-plum">${esc(r.student_name)}<div class="text-[11px] font-normal text-plum-muted">${r.student_roll_number ? `${esc(r.student_roll_number)} · ` : ""}${esc(r.student_email)}</div></td>
+              <td class="py-2.5 pr-3">${esc(r.title)}</td>
+              <td class="py-2.5 pr-3 font-mono">${esc(r.total_amount)}</td>
+              <td class="py-2.5 pr-3 font-mono">${esc(r.paid_amount)}</td>
+              <td class="py-2.5"><span class="px-2 py-0.5 rounded-full bg-paleblue text-dusty font-bold">${esc(r.status)}</span></td>
+            </tr>
+          `).join("");
+        }
+
+        const salaryBody = document.getElementById("salaryRecordsBody");
+        const salaryRecords = data.salary_records || [];
+        if (!salaryRecords.length) {
+          salaryBody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-plum-muted">No salary records found yet.</td></tr>`;
+        } else {
+          salaryBody.innerHTML = salaryRecords.map((r) => `
+            <tr class="border-b border-paleblue-border last:border-0 text-xs">
+              <td class="py-2.5 pr-3 font-bold text-plum">${esc(r.staff_name)}<div class="text-[11px] font-normal text-plum-muted">${esc(r.staff_role)} · ${esc(r.staff_email)}</div></td>
+              <td class="py-2.5 pr-3">${esc(r.title)}<div class="text-[11px] text-plum-muted">${esc(r.pay_period)}</div></td>
+              <td class="py-2.5 pr-3 font-mono">${esc(r.net_salary)}</td>
+              <td class="py-2.5 pr-3 font-mono">${esc(r.paid_amount)}</td>
+              <td class="py-2.5"><span class="px-2 py-0.5 rounded-full bg-paleblue text-dusty font-bold">${esc(r.status)}</span></td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      function bindFinanceCreateForm(formId, statusId) {
+        const form = document.getElementById(formId);
+        const statusEl = document.getElementById(statusId);
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const payload = {};
+          fd.forEach((v, k) => { payload[k] = v; });
+          statusEl.textContent = "Saving...";
+          statusEl.className = "text-xs font-semibold text-plum";
+          try {
+            const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/finance/", {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
+            statusEl.textContent = res.message || "Saved!";
+            statusEl.className = "text-xs font-bold text-emerald-700";
+            form.reset();
+            await loadFinanceData();
+          } catch (err) {
+            statusEl.textContent = err.message;
+            statusEl.className = "text-xs font-bold text-red-700";
+          }
+        });
+      }
+
+      window.BrilliancePortal.initRolePortal({
+        expectedRole: "FINANCE",
+        onReady: async () => {
+          await loadFinanceData();
+          bindFinanceCreateForm("createFeeRecordForm", "createFeeStatus");
+          bindFinanceCreateForm("createSalaryRecordForm", "createSalaryStatus");
+        },
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Center | Brilliance Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cloud: '#FFFFFF', lavender: '#F1EDFA',
+            dusty: { DEFAULT: '#5582B4', dark: '#436C99', light: '#729CCB' },
+            lilac: { DEFAULT: '#9878C2', dark: '#8461B0', light: '#BC9FE2' },
+            plum: { DEFAULT: '#2D253D', muted: '#5E5375' },
+            paleblue: { DEFAULT: '#F4F8FD', border: '#DDE6F2', hover: '#E9F1FA' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-lavender text-plum min-h-screen flex flex-col">
+
+  <!-- Topbar -->
+  <header class="bg-white border-b border-paleblue-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <a href="/" class="w-11 h-11 rounded-xl bg-plum border-2 border-lilac flex items-center justify-center shadow-sm">
+          <span class="font-crest font-bold text-2xl text-white">B</span>
+        </a>
+        <div>
+          <p class="font-serif font-bold text-lg sm:text-xl text-plum">Admin Control Center</p>
+          <p class="text-[11px] font-bold text-lilac-dark uppercase tracking-wider" data-user-role>Admin</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/change-password/" class="btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+          <span>Change Password</span>
+        </a>
+        <a href="/admin/" class="btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          <span>Django Admin</span>
+        </a>
+        <button type="button" class="logout-action-btn btn-outline-plum px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- Admin Banner -->
+    <section class="bg-white rounded-3xl border-2 border-lilac shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-plum text-white flex items-center justify-center text-2xl font-bold font-serif shadow-sm" data-user-initials>
+          AD
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl font-bold font-serif text-plum" data-user-name>admin</h1>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-lavender text-lilac-dark border border-lilac/30 font-bold">
+              Password-Free User Switching Enabled
+            </span>
+          </div>
+          <p class="text-xs text-plum-muted font-semibold mt-1" data-user-email></p>
+          <p class="text-xs text-dusty font-bold mt-1">
+            You can shift directly into any Student, Teaching Staff, Non-Teaching Staff, or Finance account without entering their password.
+          </p>
+        </div>
+      </div>
+      <div class="text-left md:text-right text-xs text-plum-muted">
+        <p><strong>Last Login:</strong> <span data-user-last-login>—</span></p>
+      </div>
+    </section>
+
+    <!-- Role Counts -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+      <div class="bg-white rounded-2xl border border-paleblue-border p-4 shadow-sm">
+        <p class="text-[11px] font-bold text-plum-muted uppercase">Students</p>
+        <p id="countStudent" class="text-2xl font-extrabold text-dusty mt-1 font-serif">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-4 shadow-sm">
+        <p class="text-[11px] font-bold text-plum-muted uppercase">Teaching Staff</p>
+        <p id="countTeaching" class="text-2xl font-extrabold text-lilac-dark mt-1 font-serif">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-4 shadow-sm">
+        <p class="text-[11px] font-bold text-plum-muted uppercase">Non-Teaching Staff</p>
+        <p id="countNonTeaching" class="text-2xl font-extrabold text-plum mt-1 font-serif">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-4 shadow-sm">
+        <p class="text-[11px] font-bold text-plum-muted uppercase">Finance Dept</p>
+        <p id="countFinance" class="text-2xl font-extrabold text-dusty mt-1 font-serif">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-paleblue-border p-4 shadow-sm">
+        <p class="text-[11px] font-bold text-plum-muted uppercase">Admins</p>
+        <p id="countSuperAdmin" class="text-2xl font-extrabold text-plum mt-1 font-serif">0</p>
+      </div>
+    </section>
+
+    <!-- Bulk Excel (.xlsx) & CSV Import / Export Section -->
+    <section class="bg-white rounded-3xl border-2 border-paleblue-border shadow-sm p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-plum flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-dusty"></i>
+            <span>Excel Workbook (.xlsx) &amp; CSV Import / Export</span>
+          </h2>
+          <p class="text-xs text-plum-muted mt-0.5">
+            Supports 7-sheet Excel workbooks (Students, Teaching Staff, Non-Teaching Staff, Others, Subjects &amp; Enrollments, Fee Records, Salary Records) or CSV files, and emails login credentials automatically.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/api/v1/portal/super-admin/excel-template/" class="btn-outline-dusty px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>7-Sheet Excel Template (.xlsx)</span>
+          </a>
+          <a href="/api/v1/portal/super-admin/export-excel/" class="btn-accent-lilac px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+            <span>Export Excel (.xlsx)</span>
+          </a>
+          <a href="/api/v1/portal/super-admin/import-csv/" class="btn-outline-plum px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>CSV Template</span>
+          </a>
+        </div>
+      </div>
+
+      <form id="bulkImportForm" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-5">
+          <label class="block text-xs font-bold text-plum mb-1">Excel (.xlsx) or CSV (.csv) File</label>
+          <input id="csvFileInput" name="file" type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required
+            class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+        </div>
+        <div class="md:col-span-4">
+          <label class="block text-xs font-bold text-plum mb-1">Default Initial Password (if blank in sheet)</label>
+          <input name="default_password" type="text" placeholder="e.g. CollegeTemp!2026"
+            class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+        </div>
+        <div class="md:col-span-3">
+          <button type="submit" class="w-full btn-primary-dusty py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Import File</span>
+          </button>
+        </div>
+        <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-plum cursor-pointer">
+            <input id="csvSendEmailCheckbox" type="checkbox" checked class="rounded border-paleblue-border text-dusty">
+            <span>Send username &amp; initial password to each user's email</span>
+          </label>
+          <span id="bulkImportStatus" class="text-xs font-semibold"></span>
+        </div>
+      </form>
+      <div id="bulkImportErrors" class="hidden mt-4 rounded-2xl bg-paleblue border border-paleblue-border p-4 text-xs space-y-1"></div>
+
+      <!-- Live Project Workbook Sync (college_data.xlsx) -->
+      <div class="mt-5 pt-5 border-t border-paleblue-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="text-xs space-y-1">
+          <p class="font-bold text-plum">
+            Live Project Excel File: <code id="projectExcelPath" class="px-2 py-0.5 rounded bg-paleblue border border-paleblue-border font-mono text-dusty">college_data.xlsx</code>
+          </p>
+          <p id="projectExcelSummary" class="text-plum-muted">Auto-syncs whenever you edit and save college_data.xlsx in the project folder.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="syncProjectExcelPullBtn" type="button" class="btn-primary-dusty px-3.5 py-2 rounded-xl text-xs font-bold">
+            Sync From college_data.xlsx Now
+          </button>
+          <button id="syncProjectExcelPushBtn" type="button" class="btn-outline-plum px-3.5 py-2 rounded-xl text-xs font-bold">
+            Save Current Portal Data to college_data.xlsx
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Create New User Account -->
+      <section class="lg:col-span-4 bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+        <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+          <i data-lucide="user-plus" class="w-4 h-4 text-dusty"></i>
+          <span>Create User Account</span>
+        </h2>
+
+        <form id="createUserForm" autocomplete="off" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">User Type (Role)</label>
+            <select id="newUserRole" name="role" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+              <option value="STUDENT">Student</option>
+              <option value="TEACHING_STAFF">Teaching Staff</option>
+              <option value="NON_TEACHING_STAFF">Non-Teaching Staff</option>
+              <option value="FINANCE">Finance Department</option>
+              <option value="SUPER_ADMIN">Admin</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">First Name</label>
+              <input name="first_name" type="text" required autocomplete="off" placeholder="First name" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Last Name</label>
+              <input name="last_name" type="text" required autocomplete="off" placeholder="Last name" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Email</label>
+            <input name="email" type="email" required autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="user@brilliance.edu" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Username (optional)</label>
+            <input name="username" type="text" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="Auto-generated if blank" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Initial Password</label>
+            <input name="password" type="password" required autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" placeholder="Set initial password" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum mb-1">Phone (for SMS OTP)</label>
+            <input name="phone" type="text" autocomplete="off" placeholder="+91... or +1..." class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum">
+          </div>
+
+          <!-- Dynamic Role Fields -->
+          <div id="roleSpecificFields" class="space-y-3 pt-2 border-t border-paleblue-border"></div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-plum cursor-pointer pt-1">
+            <input id="singleSendEmailCheckbox" name="send_credentials_email" type="checkbox" checked class="rounded border-paleblue-border text-dusty">
+            <span>Send username &amp; password to user's email</span>
+          </label>
+
+          <button type="submit" class="w-full btn-primary-dusty py-2.5 rounded-xl text-xs font-bold">
+            Create User Account
+          </button>
+          <p id="createUserStatus" class="text-xs font-semibold min-h-[16px]"></p>
+        </form>
+      </section>
+
+      <!-- All Users + One-Click Password-Free Switch -->
+      <section class="lg:col-span-8 space-y-6">
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h2 class="text-base font-bold text-plum flex items-center gap-2">
+              <i data-lucide="arrow-left-right" class="w-4 h-4 text-lilac"></i>
+              <span>Shift Between Users (No Password Required)</span>
+            </h2>
+            <div class="flex items-center gap-2">
+              <select id="userFilterRole" class="px-3 py-1.5 rounded-xl border border-paleblue-border bg-paleblue text-xs font-bold text-plum">
+                <option value="ALL">All Roles</option>
+                <option value="STUDENT">Students</option>
+                <option value="TEACHING_STAFF">Teaching Staff</option>
+                <option value="NON_TEACHING_STAFF">Non-Teaching Staff</option>
+                <option value="FINANCE">Finance Department</option>
+                <option value="SUPER_ADMIN">Admin</option>
+              </select>
+              <input id="userSearchInput" type="text" placeholder="Search email/name..." class="px-3 py-1.5 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+                  <th class="py-2 pr-3">User</th>
+                  <th class="py-2 pr-3">Role</th>
+                  <th class="py-2 pr-3">Status</th>
+                  <th class="py-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="superAdminUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- System Login & Switch Audit Logs -->
+        <div class="bg-white rounded-3xl border border-paleblue-border shadow-sm p-6">
+          <h2 class="text-base font-bold text-plum flex items-center gap-2 mb-4">
+            <i data-lucide="shield-check" class="w-4 h-4 text-dusty"></i>
+            <span>Login &amp; Switch Audit Log</span>
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+                  <th class="py-2 pr-3">Event</th>
+                  <th class="py-2 pr-3">Target Account</th>
+                  <th class="py-2 pr-3">Acted By</th>
+                  <th class="py-2">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="superAdminAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Subjects, Cross-Department Offerings & Student Enrollments -->
+    <section class="bg-white rounded-3xl border-2 border-paleblue-border shadow-sm p-6 space-y-6">
+      <div>
+        <h2 class="text-base font-bold text-plum flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-dusty"></i>
+          <span>Subjects, Teachers &amp; Cross-Department Enrollments</span>
+        </h2>
+        <p class="text-xs text-plum-muted mt-0.5">
+          Assign any teacher (e.g., Economics) to a subject or open elective, and enroll students from any department (supports 200–300+ students per offering).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="createOfferingForm" class="lg:col-span-5 rounded-2xl bg-paleblue border border-paleblue-border p-4 space-y-3">
+          <p class="text-xs font-bold text-plum uppercase">1. Create Subject &amp; Assign Teacher</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="subject_code" type="text" required placeholder="Code (e.g. ECON-205)" class="px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+            <input name="subject_department" type="text" required placeholder="Subject Dept (Economics)" class="px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+          </div>
+          <input name="subject_title" type="text" required placeholder="Subject Title (e.g. Behavioral Economics)" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="offeringTeacherSelect" name="teacher_id" class="px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+              <option value="">Assign teacher...</option>
+            </select>
+            <input name="academic_term" type="text" value="2026-27" class="px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-plum cursor-pointer">
+              <input name="is_elective" type="checkbox" class="rounded border-paleblue-border text-dusty">
+              <span>Open / Extra Elective Subject</span>
+            </label>
+            <button type="submit" class="btn-primary-dusty px-4 py-2 rounded-xl text-xs font-bold">
+              Save Subject Offering
+            </button>
+          </div>
+          <p id="createOfferingStatus" class="text-xs font-semibold min-h-[16px]"></p>
+        </form>
+
+        <form id="enrollStudentsForm" class="lg:col-span-7 rounded-2xl bg-paleblue border border-paleblue-border p-4 space-y-3">
+          <p class="text-xs font-bold text-plum uppercase">2. Enroll Students (Individual or Entire Department)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="enrollOfferingSelect" name="offering_id" required class="px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+              <option value="">Select subject offering...</option>
+            </select>
+            <input name="department" type="text" placeholder="Enroll whole dept (e.g. Computer Science)" class="px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-plum-muted mb-1">Or select specific student (leave blank if enrolling by department above)</label>
+            <select id="enrollStudentSelect" name="student_ids" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-white text-xs text-plum">
+              <option value="">Select individual student...</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="submit" class="btn-accent-lilac px-4 py-2 rounded-xl text-xs font-bold">
+              Enroll Student(s)
+            </button>
+            <span id="enrollStudentsStatus" class="text-xs font-semibold"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-paleblue-border text-[11px] uppercase text-plum-muted">
+              <th class="py-2 pr-3">Subject</th>
+              <th class="py-2 pr-3">Subject Dept</th>
+              <th class="py-2 pr-3">Assigned Teacher (Home Dept)</th>
+              <th class="py-2 pr-3">Term</th>
+              <th class="py-2">Enrolled Students</th>
+            </tr>
+          </thead>
+          <tbody id="academicsOfferingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/portal.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let cachedUsers = [];
+      let currentAdminId = null;
+
+      function renderRoleFields(role) {
+        const container = document.getElementById("roleSpecificFields");
+        if (role === "STUDENT") {
+          container.innerHTML = `
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Roll Number</label>
+              <input name="profile_roll_number" type="text" placeholder="e.g. BA-2026-001" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Program</label>
+                <input name="profile_program" type="text" placeholder="B.Tech CSE" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Department</label>
+                <input name="profile_department" type="text" placeholder="Computer Science" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+            </div>
+          `;
+        } else if (role === "TEACHING_STAFF") {
+          container.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Employee ID</label>
+                <input name="profile_employee_id" type="text" placeholder="FAC-101" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Department</label>
+                <input name="profile_department" type="text" placeholder="Computer Science" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Designation</label>
+              <input name="profile_designation" type="text" placeholder="Assistant Professor" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+            </div>
+          `;
+        } else if (role === "NON_TEACHING_STAFF") {
+          container.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Employee ID</label>
+                <input name="profile_employee_id" type="text" placeholder="NTS-201" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Unit Name</label>
+                <input name="profile_unit_name" type="text" placeholder="Admissions Office" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum mb-1">Designation</label>
+              <input name="profile_designation" type="text" placeholder="Office Coordinator" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+            </div>
+          `;
+        } else if (role === "FINANCE") {
+          container.innerHTML = `
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Employee ID</label>
+                <input name="profile_employee_id" type="text" placeholder="FIN-301" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum mb-1">Designation</label>
+                <input name="profile_designation" type="text" placeholder="Accounts Officer" class="w-full px-3 py-2 rounded-xl border border-paleblue-border bg-paleblue text-xs text-plum">
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `<p class="text-[11px] text-plum-muted">Admin receives full system and password-free switching access.</p>`;
+        }
+      }
+
+      function renderUsersTable() {
+        const esc = window.BrilliancePortal.escapeHtml;
+        const filterRole = document.getElementById("userFilterRole").value;
+        const search = document.getElementById("userSearchInput").value.toLowerCase().trim();
+        const tbody = document.getElementById("superAdminUsersBody");
+
+        const filtered = cachedUsers.filter((u) => {
+          if (filterRole !== "ALL" && u.role !== filterRole) return false;
+          if (search && !u.email.toLowerCase().includes(search) && !u.full_name.toLowerCase().includes(search)) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-plum-muted">No matching users found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((u) => {
+          const isSelf = u.id === currentAdminId;
+          return `
+            <tr class="border-b border-paleblue-border last:border-0 text-xs">
+              <td class="py-3 pr-3">
+                <p class="font-bold text-plum">${esc(u.full_name)}</p>
+                <p class="text-[11px] text-plum-muted font-mono">${esc(u.username)} · ${esc(u.email)}</p>
+              </td>
+              <td class="py-3 pr-3">
+                <span class="px-2.5 py-1 rounded-full bg-paleblue text-dusty font-bold border border-paleblue-border">${esc(u.role_display)}</span>
+              </td>
+              <td class="py-3 pr-3">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.is_active ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"}">
+                  ${u.is_active ? "Active" : "Inactive"}
+                </span>
+              </td>
+              <td class="py-3 text-right space-x-1.5 whitespace-nowrap">
+                ${
+                  !isSelf && u.is_active
+                    ? `<button type="button" data-switch-id="${esc(u.id)}" class="sa-switch-btn px-3 py-1.5 rounded-lg bg-dusty text-white font-bold hover:bg-dusty-dark transition-colors">
+                         Shift to Account →
+                       </button>`
+                    : `<span class="text-[11px] text-plum-muted font-semibold">${isSelf ? "Current Session" : "Disabled"}</span>`
+                }
+                ${
+                  !isSelf && u.is_active
+                    ? `<button type="button" data-email-id="${esc(u.id)}" data-email-addr="${esc(u.email)}" class="sa-email-btn px-2.5 py-1.5 rounded-lg border border-dusty text-dusty font-bold hover:bg-paleblue">
+                         Email Credentials
+                       </button>`
+                    : ""
+                }
+                ${
+                  !isSelf
+                    ? `<button type="button" data-toggle-id="${esc(u.id)}" data-next-active="${!u.is_active}" class="sa-toggle-btn px-2.5 py-1.5 rounded-lg border border-paleblue-border text-plum font-bold hover:bg-paleblue">
+                         ${u.is_active ? "Deactivate" : "Activate"}
+                       </button>`
+                    : ""
+                }
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".sa-switch-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const targetId = btn.getAttribute("data-switch-id");
+            btn.disabled = true;
+            btn.textContent = "Shifting...";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/auth/switch-user/", {
+                method: "POST",
+                body: JSON.stringify({ target_user_id: targetId }),
+              });
+              window.location.href = res.redirect_url || "/";
+            } catch (err) {
+              alert(err.message);
+              btn.disabled = false;
+              btn.textContent = "Shift to Account →";
+            }
+          });
+        });
+
+        tbody.querySelectorAll(".sa-email-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const userId = btn.getAttribute("data-email-id");
+            const emailAddr = btn.getAttribute("data-email-addr");
+            const customPw = window.prompt(
+              `Enter a password to set and email to ${emailAddr} (leave blank to auto-generate one):`,
+              ""
+            );
+            if (customPw === null) return;
+            btn.disabled = true;
+            btn.textContent = "Sending...";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/send-credentials/", {
+                method: "POST",
+                body: JSON.stringify({ user_id: userId, password: customPw.trim() }),
+              });
+              alert(res.message);
+            } catch (err) {
+              alert(err.message);
+            } finally {
+              btn.disabled = false;
+              btn.textContent = "Email Credentials";
+            }
+          });
+        });
+
+        tbody.querySelectorAll(".sa-toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const userId = btn.getAttribute("data-toggle-id");
+            const nextActive = btn.getAttribute("data-next-active") === "true";
+            await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/users/", {
+              method: "PATCH",
+              body: JSON.stringify({ user_id: userId, is_active: nextActive }),
+            });
+            await loadSuperAdminData();
+          });
+        });
+      }
+
+      async function loadSuperAdminData() {
+        const data = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/users/");
+        const counts = data.role_counts || {};
+        document.getElementById("countStudent").textContent = counts.STUDENT || 0;
+        document.getElementById("countTeaching").textContent = counts.TEACHING_STAFF || 0;
+        document.getElementById("countNonTeaching").textContent = counts.NON_TEACHING_STAFF || 0;
+        document.getElementById("countFinance").textContent = counts.FINANCE || 0;
+        document.getElementById("countSuperAdmin").textContent = counts.SUPER_ADMIN || 0;
+
+        cachedUsers = data.users || [];
+        renderUsersTable();
+
+        const esc = window.BrilliancePortal.escapeHtml;
+        const fmt = window.BrilliancePortal.formatDate;
+        const auditBody = document.getElementById("superAdminAuditBody");
+        const logs = data.audit_logs || [];
+        if (!logs.length) {
+          auditBody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-plum-muted">No login or switch activity logged yet.</td></tr>`;
+        } else {
+          auditBody.innerHTML = logs.map((l) => `
+            <tr class="border-b border-paleblue-border last:border-0 text-xs">
+              <td class="py-2.5 pr-3 font-bold text-plum">${esc(l.event_label)}</td>
+              <td class="py-2.5 pr-3 font-mono">${esc(l.user_email)} <span class="text-plum-muted">(${esc(l.user_role)})</span></td>
+              <td class="py-2.5 pr-3 text-plum-muted">${esc(l.acted_by_email || "Self")}</td>
+              <td class="py-2.5 text-plum-muted">${esc(fmt(l.created_at))}</td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      window.BrilliancePortal.initRolePortal({
+        expectedRole: "SUPER_ADMIN",
+        onReady: async (me) => {
+          currentAdminId = me.user.id;
+          const roleSelect = document.getElementById("newUserRole");
+          renderRoleFields(roleSelect.value);
+          roleSelect.addEventListener("change", () => renderRoleFields(roleSelect.value));
+
+          document.getElementById("userFilterRole").addEventListener("change", renderUsersTable);
+          document.getElementById("userSearchInput").addEventListener("input", renderUsersTable);
+
+          await loadSuperAdminData();
+
+          const createForm = document.getElementById("createUserForm");
+          const createStatus = document.getElementById("createUserStatus");
+          createForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fd = new FormData(createForm);
+            const payload = {
+              profile: {},
+              send_credentials_email: document.getElementById("singleSendEmailCheckbox").checked,
+            };
+            fd.forEach((v, k) => {
+              if (k === "send_credentials_email") return;
+              if (k.startsWith("profile_")) {
+                payload.profile[k.replace("profile_", "")] = v;
+              } else {
+                payload[k] = v;
+              }
+            });
+
+            createStatus.textContent = "Creating account...";
+            createStatus.className = "text-xs font-semibold text-plum";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/users/", {
+                method: "POST",
+                body: JSON.stringify(payload),
+              });
+              createStatus.textContent = res.message || "User created!";
+              createStatus.className = "text-xs font-bold text-emerald-700";
+              createForm.reset();
+              document.getElementById("singleSendEmailCheckbox").checked = true;
+              renderRoleFields(roleSelect.value);
+              await loadSuperAdminData();
+            } catch (err) {
+              createStatus.textContent = err.message;
+              createStatus.className = "text-xs font-bold text-red-700";
+            }
+          });
+
+          const bulkForm = document.getElementById("bulkImportForm");
+          const bulkStatus = document.getElementById("bulkImportStatus");
+          const bulkErrors = document.getElementById("bulkImportErrors");
+          bulkForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fd = new FormData(bulkForm);
+            fd.set("send_credentials_email", document.getElementById("csvSendEmailCheckbox").checked ? "true" : "false");
+
+            bulkStatus.textContent = "Importing CSV rows...";
+            bulkStatus.className = "text-xs font-semibold text-plum";
+            bulkErrors.classList.add("hidden");
+            bulkErrors.innerHTML = "";
+
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/import-csv/", {
+                method: "POST",
+                body: fd,
+              });
+              bulkStatus.textContent = res.message || "Import complete!";
+              bulkStatus.className = "text-xs font-bold text-emerald-700";
+              bulkForm.reset();
+              document.getElementById("csvSendEmailCheckbox").checked = true;
+
+              if (res.errors && res.errors.length) {
+                const esc = window.BrilliancePortal.escapeHtml;
+                bulkErrors.classList.remove("hidden");
+                bulkErrors.innerHTML = `<p class="font-bold text-plum">Skipped rows (${res.errors.length}):</p>` +
+                  res.errors.map((err) => `<p class="text-red-700">${err.sheet ? `[${esc(err.sheet)}] ` : ""}Row ${esc(err.row)} (${esc(err.email || "no email")}): ${esc(err.error)}</p>`).join("");
+              }
+              await loadSuperAdminData();
+              await loadAcademicsData();
+            } catch (err) {
+              bulkStatus.textContent = err.message || "Import failed.";
+              bulkStatus.className = "text-xs font-bold text-red-700";
+              if (err.data && err.data.errors && err.data.errors.length) {
+                const esc = window.BrilliancePortal.escapeHtml;
+                bulkErrors.classList.remove("hidden");
+                bulkErrors.innerHTML = `<p class="font-bold text-plum">Skipped rows (${err.data.errors.length}):</p>` +
+                  err.data.errors.map((rowErr) => `<p class="text-red-700">${rowErr.sheet ? `[${esc(rowErr.sheet)}] ` : ""}Row ${esc(rowErr.row)} (${esc(rowErr.email || "no email")}): ${esc(rowErr.error)}</p>`).join("");
+              }
+            }
+          });
+
+          async function loadAcademicsData() {
+            const esc = window.BrilliancePortal.escapeHtml;
+            const data = await window.BrilliancePortal.apiFetch("/api/v1/portal/academics/");
+
+            const tSel = document.getElementById("offeringTeacherSelect");
+            tSel.innerHTML = `<option value="">Assign teacher...</option>` +
+              (data.teachers || []).map((t) => `<option value="${esc(t.id)}">${esc(t.full_name)} (${esc(t.department || "Faculty")})</option>`).join("");
+
+            const oSel = document.getElementById("enrollOfferingSelect");
+            oSel.innerHTML = `<option value="">Select subject offering...</option>` +
+              (data.offerings || []).map((o) => `<option value="${esc(o.id)}">${esc(o.subject_code)}: ${esc(o.subject_title)} [${esc(o.academic_term)}]</option>`).join("");
+
+            const sSel = document.getElementById("enrollStudentSelect");
+            sSel.innerHTML = `<option value="">Select individual student...</option>` +
+              (data.students || []).map((s) => `<option value="${esc(s.id)}">${esc(s.full_name)} (${esc(s.roll_number || s.email)} · ${esc(s.department)})</option>`).join("");
+
+            const tbody = document.getElementById("academicsOfferingsBody");
+            const offerings = data.offerings || [];
+            if (!offerings.length) {
+              tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-xs text-plum-muted">No subject offerings created yet.</td></tr>`;
+            } else {
+              tbody.innerHTML = offerings.map((o) => `
+                <tr class="border-b border-paleblue-border last:border-0 text-xs">
+                  <td class="py-2.5 pr-3 font-bold text-plum">${esc(o.subject_code)}: ${esc(o.subject_title)} ${o.is_elective ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-lavender text-lilac-dark text-[10px]">Elective</span>` : ""}</td>
+                  <td class="py-2.5 pr-3">${esc(o.subject_department)}</td>
+                  <td class="py-2.5 pr-3">${esc(o.teacher_name)} <span class="text-plum-muted">${o.teacher_department ? `(${esc(o.teacher_department)})` : ""}</span></td>
+                  <td class="py-2.5 pr-3 font-mono">${esc(o.academic_term)} (${esc(o.section_label)})</td>
+                  <td class="py-2.5 font-bold text-dusty">${esc(o.enrolled_count)}</td>
+                </tr>
+              `).join("");
+            }
+          }
+
+          await loadAcademicsData();
+
+          async function loadProjectExcelStatus() {
+            const info = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/project-excel/");
+            document.getElementById("projectExcelPath").textContent = info.file_path || "college_data.xlsx";
+            const summaryEl = document.getElementById("projectExcelSummary");
+            if (info.pending_excel_export) {
+              summaryEl.textContent = "Pending export: Close college_data.xlsx in Microsoft Excel, then refresh or click 'Save Current Portal Data to college_data.xlsx' so deletions/updates are written.";
+              summaryEl.className = "text-xs font-bold text-amber-700";
+            } else {
+              summaryEl.textContent =
+                `${info.last_summary || "Ready."} ${info.last_synced_at ? `(${window.BrilliancePortal.formatDate(info.last_synced_at)})` : ""}`;
+              summaryEl.className = "text-plum-muted";
+            }
+          }
+
+          await loadProjectExcelStatus();
+
+          document.getElementById("syncProjectExcelPullBtn").addEventListener("click", async () => {
+            const sumEl = document.getElementById("projectExcelSummary");
+            sumEl.textContent = "Syncing from college_data.xlsx...";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/project-excel/", {
+                method: "POST",
+                body: JSON.stringify({ action: "pull" }),
+              });
+              sumEl.textContent = res.message;
+              await loadSuperAdminData();
+              await loadAcademicsData();
+            } catch (err) {
+              sumEl.textContent = err.message;
+            }
+          });
+
+          document.getElementById("syncProjectExcelPushBtn").addEventListener("click", async () => {
+            const sumEl = document.getElementById("projectExcelSummary");
+            sumEl.textContent = "Writing current portal records to college_data.xlsx...";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/super-admin/project-excel/", {
+                method: "POST",
+                body: JSON.stringify({ action: "push" }),
+              });
+              sumEl.textContent = res.message;
+            } catch (err) {
+              sumEl.textContent = err.message;
+            }
+          });
+
+          const offForm = document.getElementById("createOfferingForm");
+          const offStatus = document.getElementById("createOfferingStatus");
+          offForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fd = new FormData(offForm);
+            const payload = { action: "create_offering", is_elective: offForm.querySelector('[name="is_elective"]').checked };
+            fd.forEach((v, k) => { if (k !== "is_elective") payload[k] = v; });
+            offStatus.textContent = "Saving...";
+            offStatus.className = "text-xs font-semibold text-plum";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/academics/", {
+                method: "POST",
+                body: JSON.stringify(payload),
+              });
+              offStatus.textContent = res.message;
+              offStatus.className = "text-xs font-bold text-emerald-700";
+              offForm.reset();
+              await loadAcademicsData();
+            } catch (err) {
+              offStatus.textContent = err.message;
+              offStatus.className = "text-xs font-bold text-red-700";
+            }
+          });
+
+          const enrForm = document.getElementById("enrollStudentsForm");
+          const enrStatus = document.getElementById("enrollStudentsStatus");
+          enrForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fd = new FormData(enrForm);
+            const payload = {
+              action: "enroll_students",
+              offering_id: fd.get("offering_id"),
+              department: fd.get("department"),
+              student_ids: fd.get("student_ids") ? [fd.get("student_ids")] : [],
+            };
+            enrStatus.textContent = "Enrolling...";
+            enrStatus.className = "text-xs font-semibold text-plum";
+            try {
+              const res = await window.BrilliancePortal.apiFetch("/api/v1/portal/academics/", {
+                method: "POST",
+                body: JSON.stringify(payload),
+              });
+              enrStatus.textContent = res.message;
+              enrStatus.className = "text-xs font-bold text-emerald-700";
+              await loadAcademicsData();
+            } catch (err) {
+              enrStatus.textContent = err.message;
+              enrStatus.className = "text-xs font-bold text-red-700";
+            }
+          });
+        },
+      });
+    });
+  </script>
+</body>
+</html>

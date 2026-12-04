@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login | Brilliance Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cloud: '#FFFFFF',
+            lavender: '#F1EDFA',
+            dusty: { DEFAULT: '#5582B4', dark: '#436C99', light: '#729CCB' },
+            lilac: { DEFAULT: '#9878C2', dark: '#8461B0', light: '#BC9FE2' },
+            plum: { DEFAULT: '#2D253D', muted: '#5E5375' },
+            paleblue: { DEFAULT: '#F4F8FD', border: '#DDE6F2', hover: '#E9F1FA' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-lavender text-plum min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-paleblue-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-dusty border-2 border-lilac flex items-center justify-center shadow-sm">
+          <span class="font-crest font-bold text-2xl text-white">B</span>
+        </div>
+        <div>
+          <p class="font-serif font-bold text-xl text-plum">Brilliance Academy</p>
+          <p class="text-[10px] tracking-[0.25em] font-bold text-dusty uppercase">CENTRAL PORTAL ACCESS</p>
+        </div>
+      </a>
+
+      <a href="/" class="btn-outline-plum px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to College Website</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold font-serif text-plum">
+        Sign In to Your Campus Portal
+      </h1>
+      <p class="text-sm text-plum-muted font-medium mt-2">
+        Choose your login section below to sign in to your dedicated portal page.
+      </p>
+    </div>
+
+    <!-- Already signed in banner -->
+    <div id="alreadyLoggedInBanner" class="hidden max-w-3xl mx-auto mb-8 bg-white border-2 border-dusty rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-dusty text-white flex items-center justify-center">
+          <i data-lucide="user-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-dusty uppercase tracking-wider">Active Session Detected</p>
+          <p class="text-sm font-bold text-plum">
+            Signed in as <span id="loggedInBannerName">User</span> (<span id="loggedInBannerRole">Role</span>)
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a id="loggedInBannerGo" href="/" class="btn-primary-dusty px-4 py-2 rounded-xl text-xs font-bold">
+          Open My Portal →
+        </a>
+        <button id="loggedInBannerLogout" type="button" class="btn-outline-plum px-4 py-2 rounded-xl text-xs font-bold">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Three Role Boxes (click a box to open the login pop-up) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+
+      <!-- Box 1: Students -->
+      <button
+        type="button"
+        data-login-box="student"
+        class="text-left bg-white rounded-3xl border-2 border-paleblue-border hover:border-dusty hover:-translate-y-0.5 transition-all shadow-md hover:shadow-lg p-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-dusty"
+      >
+        <div class="flex items-center mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-dusty text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+        </div>
+        <h2 class="text-xl font-bold font-serif text-plum">Students</h2>
+        <p class="text-xs text-plum-muted font-medium mt-1.5 leading-relaxed">
+          Access your academic profile, semester enrollment details, and fee records.
+        </p>
+      </button>
+
+      <!-- Box 2: Teaching / Non-Teaching Staff -->
+      <button
+        type="button"
+        data-login-box="staff"
+        class="text-left bg-white rounded-3xl border-2 border-paleblue-border hover:border-lilac hover:-translate-y-0.5 transition-all shadow-md hover:shadow-lg p-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-lilac"
+      >
+        <div class="flex items-center mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-lilac text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+        </div>
+        <h2 class="text-xl font-bold font-serif text-plum">Teaching / Non-Teaching Staff</h2>
+        <p class="text-xs text-plum-muted font-medium mt-1.5 leading-relaxed">
+          For faculty members and non-teaching campus staff. Automatically routes you to your respective staff workspace.
+        </p>
+      </button>
+
+      <!-- Box 3: Others -->
+      <button
+        type="button"
+        data-login-box="others"
+        class="text-left bg-white rounded-3xl border-2 border-paleblue-border hover:border-plum hover:-translate-y-0.5 transition-all shadow-md hover:shadow-lg p-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-plum"
+      >
+        <div class="flex items-center mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-plum text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+        </div>
+        <h2 class="text-xl font-bold font-serif text-plum">Others</h2>
+        <p class="text-xs text-plum-muted font-medium mt-1.5 leading-relaxed">
+          Authorized departmental and administrative access.
+        </p>
+      </button>
+
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="/forgot-password/" class="text-xs font-bold text-dusty hover:underline">
+        Forgot your password? Reset using Email or Phone OTP
+      </a>
+    </div>
+  </main>
+
+  <!-- Pop-up Sign In Box -->
+  <div id="loginPopupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="loginPopupTitle">
+    <div id="loginPopupOverlay" class="modal-overlay absolute inset-0"></div>
+    <div id="loginPopupCard" class="relative bg-white w-full max-w-md rounded-3xl border-2 border-dusty shadow-2xl p-7 z-10">
+      <div class="flex items-start justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+          <div id="loginPopupIconWrap" class="w-11 h-11 rounded-2xl bg-dusty text-white flex items-center justify-center shadow-sm">
+            <i id="loginPopupIcon" data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 id="loginPopupTitle" class="text-lg font-bold font-serif text-plum">Students</h2>
+            <p id="loginPopupSubtitle" class="text-xs text-plum-muted font-medium">Enter your portal credentials below.</p>
+          </div>
+        </div>
+        <button id="closeLoginPopup" type="button" class="p-1.5 rounded-xl text-plum-muted hover:text-plum hover:bg-paleblue transition-colors" aria-label="Close login box">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="popupLoginForm" class="portal-login-form space-y-4" data-section="student" autocomplete="off">
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1.5">Username or Email</label>
+          <input
+            id="popupLoginIdentifier"
+            type="text"
+            name="email"
+            required
+            autocomplete="off"
+            readonly
+            onfocus="this.removeAttribute('readonly')"
+            placeholder="username or user@brilliance.edu"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum focus:outline-none focus:ring-2 focus:ring-dusty"
+          >
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum mb-1.5">Password</label>
+          <input
+            id="popupLoginPassword"
+            type="password"
+            name="password"
+            required
+            autocomplete="new-password"
+            readonly
+            onfocus="this.removeAttribute('readonly')"
+            placeholder="Enter your password"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum focus:outline-none focus:ring-2 focus:ring-dusty"
+          >
+        </div>
+        <button id="loginPopupSubmitBtn" type="submit" class="w-full btn-primary-dusty py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span id="loginPopupSubmitLabel">Sign In as Student</span>
+        </button>
+        <p id="popupLoginStatusMsg" class="login-status-msg text-xs font-semibold min-h-[18px]" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="mt-3 pt-3 border-t border-paleblue-border text-center">
+        <a href="/forgot-password/" class="text-xs font-bold text-dusty hover:underline">
+          Forgot password? Reset using Email or Phone OTP
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/portal.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const SECTION_META = {
+        student: {
+          title: "Students",
+          subtitle: "Sign in to your Student Portal.",
+          placeholder: "username or student@brilliance.edu",
+          btnLabel: "Sign In as Student",
+          btnClass: "w-full btn-primary-dusty py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2",
+          cardBorder: "border-dusty",
+          iconBg: "bg-dusty",
+          iconName: "graduation-cap",
+          ringClass: "focus:ring-dusty",
+        },
+        staff: {
+          title: "Teaching / Non-Teaching Staff",
+          subtitle: "Sign in to your Teaching or Non-Teaching Staff workspace.",
+          placeholder: "username or staff@brilliance.edu",
+          btnLabel: "Sign In as Staff",
+          btnClass: "w-full btn-accent-lilac py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2",
+          cardBorder: "border-lilac",
+          iconBg: "bg-lilac",
+          iconName: "users",
+          ringClass: "focus:ring-lilac",
+        },
+        others: {
+          title: "Others",
+          subtitle: "Authorized departmental and administrative access.",
+          placeholder: "username or user@brilliance.edu",
+          btnLabel: "Sign In",
+          btnClass: "w-full btn-outline-plum py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2",
+          cardBorder: "border-plum",
+          iconBg: "bg-plum",
+          iconName: "landmark",
+          ringClass: "focus:ring-plum",
+        },
+      };
+
+      const modal = document.getElementById("loginPopupModal");
+      const overlay = document.getElementById("loginPopupOverlay");
+      const closeBtn = document.getElementById("closeLoginPopup");
+      const card = document.getElementById("loginPopupCard");
+      const iconWrap = document.getElementById("loginPopupIconWrap");
+      const titleEl = document.getElementById("loginPopupTitle");
+      const subtitleEl = document.getElementById("loginPopupSubtitle");
+      const form = document.getElementById("popupLoginForm");
+      const idInput = document.getElementById("popupLoginIdentifier");
+      const pwInput = document.getElementById("popupLoginPassword");
+      const submitBtn = document.getElementById("loginPopupSubmitBtn");
+      const submitLabel = document.getElementById("loginPopupSubmitLabel");
+      const statusMsg = document.getElementById("popupLoginStatusMsg");
+
+      function openLoginBox(sectionKey) {
+        const meta = SECTION_META[sectionKey] || SECTION_META.student;
+        form.setAttribute("data-section", sectionKey);
+        form.reset();
+        idInput.value = "";
+        pwInput.value = "";
+        idInput.setAttribute("readonly", "readonly");
+        pwInput.setAttribute("readonly", "readonly");
+        idInput.placeholder = meta.placeholder;
+
+        const baseInputClass = "w-full px-3.5 py-2.5 rounded-xl border border-paleblue-border bg-paleblue text-sm text-plum focus:outline-none focus:ring-2";
+        idInput.className = `${baseInputClass} ${meta.ringClass}`;
+        pwInput.className = `${baseInputClass} ${meta.ringClass}`;
+
+        card.className = `relative bg-white w-full max-w-md rounded-3xl border-2 ${meta.cardBorder} shadow-2xl p-7 z-10`;
+        iconWrap.className = `w-11 h-11 rounded-2xl ${meta.iconBg} text-white flex items-center justify-center shadow-sm`;
+        iconWrap.innerHTML = `<i data-lucide="${meta.iconName}" class="w-5 h-5"></i>`;
+
+        titleEl.textContent = meta.title;
+        subtitleEl.textContent = meta.subtitle;
+        submitBtn.className = meta.btnClass;
+        submitLabel.textContent = meta.btnLabel;
+        statusMsg.textContent = "";
+        statusMsg.className = "login-status-msg text-xs font-semibold min-h-[18px]";
+
+        modal.classList.remove("hidden");
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          idInput.focus();
+        }, 20);
+      }
+
+      function closeLoginBox() {
+        modal.classList.add("hidden");
+        statusMsg.textContent = "";
+      }
+
+      document.querySelectorAll("[data-login-box]").forEach((boxBtn) => {
+        boxBtn.addEventListener("click", () => {
+          openLoginBox(boxBtn.getAttribute("data-login-box"));
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLoginBox);
+      overlay.addEventListener("click", closeLoginBox);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeLoginBox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

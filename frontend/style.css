@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  /* Bright, Luminous Palette (Solid Colours Only) */
+  --main-bg: #FFFFFF;         /* Bright Luminous Cloud White */
+  --secondary-bg: #F1EDFA;    /* Bright Airy Soft Lavender */
+  --primary-color: #5582B4;   /* Radiant, Bright Dusty Blue */
+  --accent-color: #9878C2;    /* Bright Radiant Lilac */
+  --text-color: #2D253D;      /* Deep Midnight Plum for Sharp Contrast */
+  --card-bg: #F4F8FD;         /* Bright Crisp Pale Blue */
+
+  /* Derived Bright Helpers (All Solid, Zero Gradients) */
+  --primary-dark: #436C99;
+  --primary-light: #729CCB;
+  --accent-dark: #8461B0;
+  --accent-light: #BC9FE2;
+  --text-muted: #5E5375;
+  --card-border: #DDE6F2;
+  --border-strong: #9878C2;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-crest: 'Cinzel', serif;
+
+  /* Crisp Bright Solid Shadows (No Glows, No Gradients) */
+  --shadow-sm: 0 1px 4px rgba(45, 37, 61, 0.06);
+  --shadow-md: 0 4px 14px rgba(45, 37, 61, 0.08);
+  --shadow-lg: 0 10px 28px rgba(45, 37, 61, 0.1);
+  --shadow-hover: 0 8px 24px rgba(85, 130, 180, 0.18);
+}
+
+/* Base Reset & Styling */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--main-bg);
+  color: var(--text-color);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--main-bg);
+  color: var(--text-color);
+}
+
+/* Typography Helpers */
+.font-crest {
+  font-family: var(--font-crest);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--main-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Solid Cards (Bright Pale Blue / White) */
+.pale-blue-card {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.pale-blue-card:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+/* Solid Bright Buttons (Strictly No Gradients) */
+.btn-primary-dusty {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  border: 1.5px solid var(--primary-color);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-primary-dusty:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-accent-lilac {
+  background-color: var(--accent-color);
+  color: #FFFFFF;
+  border: 1.5px solid var(--accent-color);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-accent-lilac:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-plum {
+  background-color: #FFFFFF;
+  color: var(--text-color);
+  border: 1.5px solid var(--text-color);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-outline-plum:hover {
+  background-color: var(--text-color);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.btn-outline-dusty {
+  background-color: #FFFFFF;
+  color: var(--primary-color);
+  border: 1.5px solid var(--primary-color);
+  transition: all 0.2s ease;
+}
+
+.btn-outline-dusty:hover {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Anthropomorphic Mascot Styles */
+.mascot-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.mascot-owl-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 10px rgba(45, 37, 61, 0.12));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mascot-container:hover .mascot-owl-svg {
+  transform: scale(1.05) translateY(-3px);
+}
+
+/* Pupil eye tracking */
+.mascot-eye-pupil {
+  transition: transform 0.08s ease-out;
+  transform-origin: center;
+}
+
+/* Eyelid blinking animation */
+@keyframes eyeBlink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+.mascot-eyelid {
+  transform-origin: 50% 50%;
+  animation: eyeBlink 5s infinite;
+}
+
+/* Gentle floating animation */
+@keyframes floatSlight {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.float-animation {
+  animation: floatSlight 4s ease-in-out infinite;
+}
+
+/* Speech Bubble (Solid Bright Colors) */
+.speech-bubble {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 2px solid var(--accent-color);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--text-color);
+  box-shadow: 0 4px 12px rgba(45, 37, 61, 0.08);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 7px 0;
+  border-style: solid;
+  border-color: #FFFFFF transparent;
+  display: block;
+  width: 0;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 8px 0;
+  border-style: solid;
+  border-color: var(--accent-color) transparent;
+  display: block;
+  width: 0;
+}
+
+/* Quick Access Cards (Bright Solid Styling) */
+.quick-access-card {
+  position: relative;
+  border-radius: 18px;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-access-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Modal Solid Backdrop */
+.modal-overlay {
+  background-color: rgba(45, 37, 61, 0.65);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mascot-container {
+    width: 110px;
+    height: 110px;
+  }
+}
