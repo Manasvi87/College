@@ -688,3 +688,43 @@ class AuthAndRolePortalTests(TestCase):
         self.assertEqual(nt_dash.data["salary_records"][0]["title"], "December 2026 Salary")
         self.assertEqual(nt_dash.data["salary_records"][0]["net_salary"], "41500.00")
         self.assertEqual(nt_dash.data["salary_records"][0]["status"], "PARTIAL")
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+        BREVO_API_KEY="test-brevo-key",
+        DEFAULT_FROM_EMAIL="sender@brilliance.edu",
+    )
+    def test_brevo_https_email_api_delivery_for_otp(self):
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b'{"messageId":"abc123"}'
+
+        captured = {}
+
+        def _fake_urlopen(req, timeout=10):
+            captured["url"] = req.full_url
+            captured["headers"] = dict(req.header_items())
+            captured["body"] = req.data.decode("utf-8")
+            return _FakeResp()
+
+        with (
+            patch("accounts.views.secrets.randbelow", return_value=246810),
+            patch("accounts.notifications.urllib.request.urlopen", side_effect=_fake_urlopen),
+        ):
+            res = self.client.post(
+                "/api/v1/auth/forgot-password/request-otp/",
+                {"identifier": self.student.email, "channel": "EMAIL"},
+                format="json",
+            )
+
+        self.assertEqual(res.status_code, 200)
+        self.assertIn("(brevo)", res.data["message"])
+        self.assertEqual(captured["url"], "https://api.brevo.com/v3/smtp/email")
+        self.assertIn("246810", captured["body"])
+        self.assertIn("sender@brilliance.edu", captured["body"])

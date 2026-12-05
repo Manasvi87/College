@@ -1,5 +1,6 @@
 import base64
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,6 +32,81 @@ def _is_console_email_backend():
     return "console" in (getattr(settings, "EMAIL_BACKEND", "") or "").lower()
 
 
+def _is_locmem_email_backend():
+    return "locmem" in (getattr(settings, "EMAIL_BACKEND", "") or "").lower()
+
+
+def _post_json_email(url, headers, payload, mode_name):
+    """Send an email through an HTTPS Email API (works on Render free tier)."""
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json", "Accept": "application/json", **headers},
+        method="POST",
+    )
+    timeout = int(getattr(settings, "EMAIL_TIMEOUT", 10))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            resp.read()
+        return {"sent": True, "mode": mode_name}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="ignore")
+        return {"sent": False, "error": f"{mode_name} API error ({exc.code}): {detail or exc.reason}"}
+    except Exception as exc:
+        return {"sent": False, "error": str(exc)}
+
+
+def _send_email_message(subject, body, to_email):
+    """Deliver email via HTTPS API (Brevo/Resend on Render free tier) or Django SMTP/console."""
+    sender_email = getattr(settings, "DEFAULT_FROM_EMAIL", "") or "noreply@brilliance.edu"
+    sender_name = getattr(settings, "EMAIL_SENDER_NAME", "Brilliance Academy") or "Brilliance Academy"
+
+    if not _is_locmem_email_backend():
+        brevo_key = (getattr(settings, "BREVO_API_KEY", "") or "").strip()
+        if brevo_key:
+            return _post_json_email(
+                "https://api.brevo.com/v3/smtp/email",
+                {"api-key": brevo_key},
+                {
+                    "sender": {"name": sender_name, "email": sender_email},
+                    "to": [{"email": to_email}],
+                    "subject": subject,
+                    "textContent": body,
+                },
+                "brevo",
+            )
+
+        resend_key = (getattr(settings, "RESEND_API_KEY", "") or "").strip()
+        if resend_key:
+            return _post_json_email(
+                "https://api.resend.com/emails",
+                {"Authorization": f"Bearer {resend_key}"},
+                {
+                    "from": f"{sender_name} <{sender_email}>",
+                    "to": [to_email],
+                    "subject": subject,
+                    "text": body,
+                },
+                "resend",
+            )
+
+    try:
+        send_mail(
+            subject=subject,
+            message=body,
+            from_email=sender_email,
+            recipient_list=[to_email],
+            fail_silently=False,
+        )
+        return {
+            "sent": True,
+            "mode": "console" if _is_console_email_backend() else "smtp",
+        }
+    except Exception as exc:
+        return {"sent": False, "error": str(exc)}
+
+
 def send_onboarding_credentials_email(user, initial_password, login_url=""):
     subject = "Your Brilliance Academy Login Credentials"
     portal_link = login_url or "http://127.0.0.1:8000/login/"
@@ -48,20 +124,7 @@ def send_onboarding_credentials_email(user, initial_password, login_url=""):
         f"Regards,\n"
         f"Brilliance Academy Administration"
     )
-    try:
-        send_mail(
-            subject=subject,
-            message=body,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[user.email],
-            fail_silently=False,
-        )
-        return {
-            "sent": True,
-            "mode": "console" if _is_console_email_backend() else "smtp",
-        }
-    except Exception as exc:
-        return {"sent": False, "error": str(exc)}
+    return _send_email_message(subject, body, user.email)
 
 
 def send_password_change_otp(user, channel, otp_code):
@@ -73,21 +136,10 @@ def send_password_change_otp(user, channel, otp_code):
             f"    {otp_code}\n\n"
             f"This OTP expires in 10 minutes. If you did not request this, please ignore this email.\n"
         )
-        try:
-            send_mail(
-                subject=subject,
-                message=body,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[user.email],
-                fail_silently=False,
-            )
-            return {
-                "sent": True,
-                "mode": "console" if _is_console_email_backend() else "smtp",
-                "destination": mask_email(user.email),
-            }
-        except Exception as exc:
-            return {"sent": False, "error": str(exc)}
+        result = _send_email_message(subject, body, user.email)
+        if result.get("sent"):
+            result["destination"] = mask_email(user.email)
+        return result
 
     if channel == "PHONE":
         sid = getattr(settings, "TWILIO_ACCOUNT_SID", "")
